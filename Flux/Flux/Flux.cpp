@@ -3,9 +3,14 @@
 
 #include <iostream>
 
+#include "Card.h"
+
 int main()
 {
-    std::cout << "Hello World!\n";
+    Card c = Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE);
+    
+    std::cout << static_cast<int>(c.getCharge()) << "\n";
+    return EXIT_SUCCESS;
 }
 
 
