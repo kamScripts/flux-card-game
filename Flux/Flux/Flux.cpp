@@ -12,17 +12,15 @@ int main()
 {
     Card c = Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE);
     
-    Hand h = Hand();
-    h.add(std::make_unique<Card>(Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE)));
-    h.add(std::make_unique<Card>(Card(Flux_suit::MARS, Flux_value::B, Flux_charge::POSITIVE)));
-    std::cout << c << "\n";
-    c.flip();
-    std::cout << c << "\n";
-    h.flipCards();
-    std::cout << h;
-
+    auto h = Hand();
     Deck d = Deck();
-    d.printDeck();
+    for (int i=0;i<5;++i)
+    {
+        d.deal(h);
+    }
+    h.flipCards();
+    std::cout << h << "\n";
+    
     return EXIT_SUCCESS;
 }
 

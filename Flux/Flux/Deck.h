@@ -8,13 +8,36 @@
 class Deck
 {
 public:
+	/**
+	 * @brief Reserves memory for a new deck (cards) and discarded pile (played),
+	 * then creates new deck and shuffle content of fresh deck.
+	 */
 	Deck();
-	void shuffle();
+	/**
+	* @brief Shuffle cards.
+	*/
+	void shuffleCards();
+	/**
+	* @brief Creates a Deck of 50 cards from Flux_suit, Flux_value, Flux_charge enum classes (Card.h).
+	*/
 	void createDeck();
+	/**
+	 * @brief Deal one card at a time and pop from the cards vector.
+	 * @param aHand card receiver
+	 */
 	void deal(Hand& aHand);
-	void refill(std::vector<std::unique_ptr<Card>> usedCards);
-	void printDeck();
+	/**
+	* @brief Refill empty played
+	*/
+	void refill();
+	void collect(std::unique_ptr<Card>& pCard);
+	/**
+	* @brief Test method - to verify size of cards vector and shuffle method.
+	* @param flip Optional cards flip to see their face.
+	*/
+	void printDeck(bool flip=true);
 private:
-	std::vector<std::unique_ptr<Card>> cards;
+	std::vector<std::unique_ptr<Card>> cards; //Deck of card.
+	std::vector<std::unique_ptr<Card>> played;// cards used in a game collected through collect method
 };
 

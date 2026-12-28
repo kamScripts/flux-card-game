@@ -1,14 +1,17 @@
 #include "Deck.h"
 
 #include <iostream>
+#include <random>
 
 Deck::Deck()
 {
 	cards.reserve(50);
+	played.reserve(40);// Both players must have 10 card in each round, so max-size is deck.size-10
 	createDeck();
+	shuffleCards();
 }
 
-void Deck::createDeck()
+void Deck::createDeck() //TODO: place somewhere hardcoded sizes of  enum classes.
 {
 	cards.clear();
 	// Iterate over enum classes to construct a Card
@@ -28,13 +31,58 @@ void Deck::createDeck()
 	}
 }
 
-void Deck::printDeck()
+void Deck::shuffleCards()
+{
+	std::random_device rd;
+	std::mt19937 gen{ rd() };
+
+	std::ranges::shuffle(cards, gen);
+}
+
+void Deck::deal(Hand& aHand)
+{
+	if (cards.empty())
+	{
+		refill();
+	} else
+	{
+		aHand.add(std::move(cards.back()));
+		cards.pop_back();
+	}
+}
+
+
+void Deck::printDeck(bool flip)
 {
 	std::vector<std::unique_ptr<Card>>::const_iterator pCard;
 	std::cout << "Deck size: " << cards.size() << "\n";
 	for (pCard = cards.begin(); pCard != cards.end(); ++pCard)
 	{	
-		(*pCard)->flip();
+		if (flip)
+		{
+			(*pCard)->flip();
+		}
 		std::cout << *(*pCard) << "\n";
 	}
+}
+
+void Deck::refill()
+{
+	if (played.empty())
+	{
+		return;
+	} 
+	
+	for (auto& card : played)
+	{
+		cards.push_back(std::move(card));
+	}
+	played.clear();
+	shuffleCards();
+	
+}
+
+void Deck::collect(std::unique_ptr<Card>& pCard)
+{
+	played.push_back(std::move(pCard));
 }

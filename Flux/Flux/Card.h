@@ -6,11 +6,18 @@ enum class Flux_value {A, B, C, D, E};
 enum class Flux_charge { NEGATIVE, POSITIVE};
 
 
+
 class Card
 {
 public:
 	friend std::ostream& operator<<(std::ostream& os, const Card& aCard); //print(cout) card obj.
-
+	/**
+	 * 
+	 * @param suitIn 
+	 * @param valueIn 
+	 * @param chargeIn 
+	 * @param ifu 
+	 */
 	Card(
 		Flux_suit suitIn,
 		Flux_value valueIn,
