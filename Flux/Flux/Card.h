@@ -15,8 +15,8 @@ public:
 		Flux_suit suitIn,
 		Flux_value valueIn,
 		Flux_charge chargeIn,
-		bool ifu = false):
-	suit_(suitIn), charge_(chargeIn), val_(valueIn), is_face_up_(ifu){}
+		bool ifu = false
+		):suit_(suitIn), charge_(chargeIn), val_(valueIn), is_face_up_(ifu){}
 
 	Flux_suit getSuit() const { return suit_; } // const keyword indicates that the member func is an accessor.
 
