@@ -4,18 +4,25 @@
 #include <iostream>
 
 #include "Card.h"
-
-std::ostream& operator<<(std::ostream& os, const Card& aCard);
-
+#include "Deck.h"
+#include "Hand.h"
 
 
 int main()
 {
     Card c = Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE);
     
+    Hand h = Hand();
+    h.add(std::make_unique<Card>(Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE)));
+    h.add(std::make_unique<Card>(Card(Flux_suit::MARS, Flux_value::B, Flux_charge::POSITIVE)));
     std::cout << c << "\n";
     c.flip();
     std::cout << c << "\n";
+    h.flipCards();
+    std::cout << h;
+
+    Deck d = Deck();
+    d.printDeck();
     return EXIT_SUCCESS;
 }
 
@@ -37,5 +44,21 @@ std::ostream& operator<<(std::ostream& os, const Card& aCard)
     	   << std::string(blanks[2], faceDown);
     }
 
+    return os;
+}
+std::ostream& operator<<(std::ostream& os, const Hand& aHand)
+{
+    if (aHand.cards.empty())
+    {
+        os << "<empty>";
+    } else
+    {
+        std::vector<std::unique_ptr<Card>>::const_iterator pCard;
+        os << "| ";
+        for (pCard = aHand.cards.begin(); pCard != aHand.cards.end(); ++pCard)
+        {
+            os << *(*pCard) << " | ";
+        }
+    }
     return os;
 }
