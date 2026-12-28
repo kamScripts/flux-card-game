@@ -7,6 +7,7 @@
 class Hand
 {
 	friend std::ostream& operator<<(std::ostream& os, const Hand& aHand);
+	
 public:
 	/**
 	 * Reserves  max size of empty cards vector.
@@ -30,7 +31,11 @@ public:
 	 * @param index Index of card to play.
 	 * @return smart pointer to selected card.
 	 */
-	std::unique_ptr<Card> takeCard(int index);
+	std::unique_ptr<Card> takeCard(std::size_t index);
+
+	std::size_t size() const { return cards.size(); }
+
+	const Card& at(std::size_t index) const { return *cards.at(index); }
 private:
 	std::vector<std::unique_ptr<Card>> cards;
 };

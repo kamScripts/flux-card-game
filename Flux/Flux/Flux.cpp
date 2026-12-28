@@ -5,21 +5,14 @@
 
 #include "Card.h"
 #include "Deck.h"
+#include "Game.h"
 #include "Hand.h"
 
 
 int main()
 {
-    Card c = Card(Flux_suit::JUPITER, Flux_value::B, Flux_charge::NEGATIVE);
-    
-    auto h = Hand();
-    Deck d = Deck();
-    for (int i=0;i<5;++i)
-    {
-        d.deal(h);
-    }
-    h.flipCards();
-    std::cout << h << "\n";
+    auto g = Game();
+    g.registerPlayers();
     
     return EXIT_SUCCESS;
 }
