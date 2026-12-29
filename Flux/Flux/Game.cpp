@@ -7,8 +7,8 @@ Game::Game()
 	registerPlayers();
 	for (auto iter = players_.cbegin(); iter != players_.cend(); ++iter)
 	{
-		scores_.registerPlayer((*iter)->getName());
-		scores_.addPoint((*iter)->getName());
+		
+
 	}
 	scores_.displayBoard();
 }
@@ -31,23 +31,30 @@ void Game::registerPlayers()
 	if (userInput == "y" || userInput == "Y")
 	{
 		name1 = "Computer";
-		std::cout << "Enter player name: ";
-		std::cin >> name2;
+		scores_.registerPlayer((name1));
 	} else
 	{
 		isComputerPlaying = false;
-		std::cout << "Enter player 1 name: ";
+		std::cout << "Enter player name: ";
 		std::cin >> name1;
-		std::cout << "Enter player 2 name: ";
+		while (!scores_.registerPlayer(name1))
+		{
+			std::cout << "Name in use. please select new name: ";
+			std::cin >> name1;
+			
+		}
+		std::cout << "Welcome " << name1 << "!\n";
+	}
+	std::cout << "Enter player name: ";
+	std::cin >> name2;
+	while (!scores_.registerPlayer(name2))
+	{
+		std::cout << "Name in use. please select new name: ";
 		std::cin >> name2;
 	}
+	std::cout << "Welcome " << name2 << "!\n";
 
 	players_.emplace_back(std::make_unique<Player>(name1, isComputerPlaying));
 	players_.emplace_back(std::make_unique<Player>(name2));
-
-	for (auto iter = players_.begin(); iter != players_.end(); ++iter)
-	{
-		std::cout << (*iter)->getName() << " joined a game\n";
-	}
-
 }
+

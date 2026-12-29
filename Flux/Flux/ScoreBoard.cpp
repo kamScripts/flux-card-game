@@ -2,17 +2,16 @@
 
 #include <iostream>
 
-ScoreBoard::ScoreBoard(const int& maxScoreIn) : maxScore_(maxScoreIn) {}
+ScoreBoard::ScoreBoard(int winningScore) : winningScore_(winningScore) {}
 
-bool ScoreBoard::addPoint(const std::string& player)
+void ScoreBoard::addPoint(const std::string& name)
 {
-	int currentScore = board_[player];
-	board_[player] = ++currentScore;
-	if (currentScore > maxScore_)
-	{
-		return true;
-	}
-	return false;
+	++board_.at(name);
+}
+
+bool ScoreBoard::hasWon(const std::string& name) const
+{
+	return board_.at(name) >= winningScore_;
 }
 
 void ScoreBoard::displayBoard() const

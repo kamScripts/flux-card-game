@@ -6,13 +6,14 @@ class ScoreBoard
 
 {
 public:
-	ScoreBoard(const int& maxScoreIn = 4);
-	void registerPlayer(const std::string& name) { board_.insert({ name, 0 }); }
-	bool addPoint(const std::string& player);
+	ScoreBoard(int winningScore = 5);
+	bool registerPlayer(const std::string& name) { return board_.insert({ name, 0 }).second; }
+	void addPoint(const std::string& player);
+	bool hasWon(const std::string& name) const;
 	void displayBoard() const;
 
 private:
-	int maxScore_;
+	int winningScore_;
 	std::map<std::string, int> board_;
 
 };
