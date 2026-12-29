@@ -10,13 +10,13 @@ class Game
 public:
 	Game();
 	void play();
-	void registerPlayers();
 	
 private:
 	Deck fluxDeck_;
 	ScoreBoard scores_;
 
 	std::vector<std::unique_ptr<Player>> players_;	
-	void playRound();
+	void playRound(int roundNo);
+	void registerPlayers();
 };
 

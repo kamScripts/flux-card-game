@@ -31,7 +31,7 @@ public:
 
 	Flux_charge getCharge() const { return charge_; }
 
-	bool getIsFaceUp()const { return is_face_up_; }
+	bool getIsFaceUp() const { return is_face_up_; }
 
 	void setValue(Flux_value v) { val_ = v; }
 

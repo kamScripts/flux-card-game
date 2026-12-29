@@ -12,17 +12,17 @@
 int main()
 {
     auto g = Game();
-    
-    
+    g.play();
+
     return EXIT_SUCCESS;
 }
-
+//Overloads stream insertion operator to print Card string.
 std::ostream& operator<<(std::ostream& os, const Card& aCard)
 {
 	if (aCard.getIsFaceUp())
     {
 	    const std::string charge[] = {"Negative", "Positive"};
-	    const char value[] = {'A', 'B', 'C', 'D', 'E'};
+	    const char value[] = {'A', 'B', 'C', 'D', 'E', 'F', 'G'};
 	    const std::string suit[] = {"Mercury", "Venus", "Mars", "Jupiter", "Saturn"};
 	    os << value[static_cast<int>(aCard.getValue())] << "-" << suit[static_cast<int>(aCard.getSuit())]
     	   << "-" << charge[static_cast<int>(aCard.getCharge())];
@@ -37,6 +37,7 @@ std::ostream& operator<<(std::ostream& os, const Card& aCard)
 
     return os;
 }
+//Overloads stream insertion operator to print Hand string.
 std::ostream& operator<<(std::ostream& os, const Hand& aHand)
 {
     if (aHand.cards.empty())

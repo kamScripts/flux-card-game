@@ -13,6 +13,8 @@ public:
 	 * Reserves  max size of empty cards vector.
 	 */
 	Hand() { cards.reserve(5); }
+
+	virtual ~Hand() = default;
 	/**
 	 * @brief Add new card to the cards vector
 	 * @param pCard std::unique_ptr<Card> new card
