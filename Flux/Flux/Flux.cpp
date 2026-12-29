@@ -12,7 +12,7 @@
 int main()
 {
     auto g = Game();
-    g.registerPlayers();
+    
     
     return EXIT_SUCCESS;
 }

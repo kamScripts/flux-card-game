@@ -2,6 +2,16 @@
 
 #include <iostream>
 
+Game::Game()
+{
+	registerPlayers();
+	for (auto iter = players_.cbegin(); iter != players_.cend(); ++iter)
+	{
+		scores_.registerPlayer((*iter)->getName());
+		scores_.addPoint((*iter)->getName());
+	}
+	scores_.displayBoard();
+}
 
 void Game::registerPlayers()
 {
@@ -26,7 +36,9 @@ void Game::registerPlayers()
 	} else
 	{
 		isComputerPlaying = false;
-		std::cout << "Enter player name: ";
+		std::cout << "Enter player 1 name: ";
+		std::cin >> name1;
+		std::cout << "Enter player 2 name: ";
 		std::cin >> name2;
 	}
 

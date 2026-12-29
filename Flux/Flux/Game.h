@@ -3,16 +3,20 @@
 
 #include "Deck.h"
 #include "Player.h"
+#include "ScoreBoard.h"
 
 class Game
 {
 public:
-	Game() {};
+	Game();
 	void play();
 	void registerPlayers();
+	
 private:
-	std::vector<std::unique_ptr<Player>> players_;
-	Deck fluxDeck;
+	Deck fluxDeck_;
+	ScoreBoard scores_;
+
+	std::vector<std::unique_ptr<Player>> players_;	
 	void playRound();
 };
 
