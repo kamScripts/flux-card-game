@@ -97,13 +97,13 @@ void Game::playRound(int roundNo, Player& p1, Player& p2)
 	fluxDeck_.deal(p2);
 }
 
-std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo)
+std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo, std::istream& in, std::ostream& out)
 {
 	//TODO: add logic 
 	if (player.isPC())
 	{
 		player.flipCards();
-		std::cout << player.getName() << '\n' << player << '\n';
+		out << player.getName() << '\n' << player << '\n';
 		player.flipCards();
 
 		constexpr int low = static_cast<int>(Flux_value::A);
@@ -128,25 +128,25 @@ std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo)
 		return player.takeCard(bestIndex);
 	}
 	player.flipCards();
-	std::cout << player.getName() << "\n" << player;
+	out << player.getName() << "\n" << player;
 	player.flipCards();
 
 	int move = 0;
 	while (true)
 	{
-		std::cout << "\nSelect card to play(1-" << player.size() << "): ";
+		out << "\nSelect card to play(1-" << player.size() << "): ";
 		//clang.tidy: comparison unsigned == signed.
-		if (std::cin >> move && move >= 1 && std::cmp_less_equal(move, player.size()))
+		if (in >> move && move >= 1 && std::cmp_less_equal(move, player.size()))
 		{
 			return player.takeCard(move - 1);
 		}
-		if (std::cin.eof())
+		if (in.eof())
 		{
 			std::cerr << "Input ended unexpectedly.\n";
 			std::exit(EXIT_FAILURE);
 		}
-		std::cin.clear();
-		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		in.clear();
+		in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
 }
 

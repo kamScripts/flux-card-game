@@ -36,6 +36,9 @@ public:
 	* @param flip Optional cards flip to see their face.
 	*/
 	void printDeck(bool flip=true);
+
+	int cards_size() const { return static_cast<int>(cards.size()); }
+
 private:
 	std::vector<std::unique_ptr<Card>> cards; //Deck of card.
 	std::vector<std::unique_ptr<Card>> played;// cards used in a game collected through collect method
