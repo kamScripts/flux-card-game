@@ -73,8 +73,8 @@ void Game::playRound(int roundNo, Player& p1, Player& p2)
 	auto card2 = chooseCard(p2, roundNo);
 	card1->flip();
 	card2->flip();
-	std::cout << p1.getName() << ": " << *card1 << "\n\tVS\n";
-	std::cout << p2.getName() << ": " << *card2 << '\n';
+	std::cout << '\t' << p1.getName() << ": " << *card1 << '\n' << std::string(20, ' ') << "VS\n";
+	std::cout << '\t' << p2.getName() << ": " << *card2 << '\n';
 
 	if (Player* winner = resolveRound(*card1, *card2, p1, p2, roundNo))
 	{
@@ -99,13 +99,8 @@ void Game::playRound(int roundNo, Player& p1, Player& p2)
 
 std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo, std::istream& in, std::ostream& out)
 {
-	//TODO: add logic 
 	if (player.isPC())
 	{
-		player.flipCards();
-		out << player.getName() << '\n' << player << '\n';
-		player.flipCards();
-
 		constexpr int low = static_cast<int>(Flux_value::A);
 		constexpr int high = static_cast<int>(Flux_value::E);
 

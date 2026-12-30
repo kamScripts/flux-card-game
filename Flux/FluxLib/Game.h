@@ -8,13 +8,13 @@
 
 namespace FluxTest
 {
-	class FluxTest;
+	class GameTest;
 }
 
 class Game
 {
 	//to call Game private methods from the unit test.
-	friend class FluxTest::FluxTest;
+	friend class FluxTest::GameTest;
 public:
 	Game();
 	void play();

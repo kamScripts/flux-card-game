@@ -11,31 +11,29 @@ Deck::Deck()
 	shuffleCards();
 }
 
-void Deck::createDeck() //TODO: place somewhere hardcoded sizes of  enum classes.
+void Deck::createDeck()
 {
 	cards.clear();
 	// Iterate over enum classes to construct a Card
-	for (int i = 0; i<5; ++i)
+	for (int i = 0; i< static_cast<int>(suits_size::size); ++i)
 	{
-		for (int j = 0; j<5; ++j)
+		for (int j = 0; j< static_cast<int>(values_size::size); ++j)
 		{
-			for (int h = 0; h < 2; ++h)
+			for (int h = 0; h < static_cast<int>(charge_size::size); ++h)
 			{
 				Flux_suit s = static_cast<Flux_suit>(i);
 				Flux_value v = static_cast<Flux_value>(j);
 				Flux_charge c = static_cast<Flux_charge>(h);
-
 				cards.push_back(std::make_unique<Card>(s, v, c));
 			}
 		}
 	}
 }
-
+//
 void Deck::shuffleCards()
 {
 	std::random_device rd;
 	std::mt19937 gen{ rd() };
-
 	std::ranges::shuffle(cards, gen);
 }
 

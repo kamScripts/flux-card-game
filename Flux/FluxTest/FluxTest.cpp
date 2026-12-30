@@ -8,8 +8,6 @@ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace FluxTest
 {
-	
-	
 	TEST_CLASS(DeckTest)
 	{
 		std::unique_ptr<Deck> deck;
@@ -87,7 +85,109 @@ namespace FluxTest
 	};
 	TEST_CLASS(GameTest)
 	{
+		std::unique_ptr<Player> player1;
+		std::unique_ptr<Player> player2;
+	public:
+		static auto makeCard(Flux_suit suit, Flux_value value,Flux_charge charge)
+		{
+			return Card(suit, value, charge);
+		}
+		Player* resolve_round(Card card1, Card card2, int round_no) const
+		{
+			Player* winner = Game::resolveRound(
+				card1,
+				card2,
+				*player1,
+				*player2,
+				round_no
+			);
+			return winner;
+		}
+		TEST_METHOD_INITIALIZE(SetUp)
+		{
+			player1 = std::make_unique<Player>("p1");
+			player2 = std::make_unique<Player>("p2");
+		}
+		TEST_METHOD_CLEANUP(Teardown)
+		{
+			player1.reset();
+			player2.reset();
+		}
+		TEST_METHOD(odd_round_A_cards_eliminated)
+		{
+			Player* winner = resolve_round(
+			makeCard(Flux_suit::JUPITER, Flux_value::A, Flux_charge::NEGATIVE),
+			makeCard(Flux_suit::JUPITER, Flux_value::B,Flux_charge::NEGATIVE),
+			1
+			);
+			Assert::IsTrue(winner == player2.get());
+		}
+
+		TEST_METHOD(even_round_E_card_eliminated)
+		{
+			Player* winner = resolve_round(
+				makeCard(Flux_suit::JUPITER, Flux_value::A, Flux_charge::NEGATIVE),
+				makeCard(Flux_suit::JUPITER, Flux_value::E, Flux_charge::NEGATIVE),
+				2
+			);
+			Assert::IsTrue(winner == player1.get());
+		}
+		TEST_METHOD(even_round_Tied_score_Positive_charge_wins)
+		{
+			Player* winner = resolve_round(
+				makeCard(Flux_suit::JUPITER, Flux_value::C, Flux_charge::NEGATIVE),
+				makeCard(Flux_suit::VENUS, Flux_value::A, Flux_charge::POSITIVE),
+				2
+			);
+			Assert::IsTrue(winner == player2.get());
+		}
+		TEST_METHOD(suit_gives_decive_win)
+		{
+			Player* winner = resolve_round(
+				makeCard(Flux_suit::MERCURY, Flux_value::A, Flux_charge::NEGATIVE),
+				makeCard(Flux_suit::MARS, Flux_value::B, Flux_charge::POSITIVE),
+				2
+			);
+			Assert::IsTrue(winner == player1.get());
+		}
+	};
+	TEST_CLASS(ScoreboardTest)
+	{
+		std::unique_ptr<Player> player1;
+		std::unique_ptr<Player> player2;
+		static auto makeScoreboard(int size)
+		{
+			return ScoreBoard(size);
+		}
+		public:
+			TEST_METHOD_INITIALIZE(SetUp)
+			{
+				player1 = std::make_unique<Player>("p1");
+				player2 = std::make_unique<Player>("p2");
+			}
+			TEST_METHOD_CLEANUP(Teardown)
+			{
+				player1.reset();
+				player2.reset();
+			}
+			TEST_METHOD(scores_register_users)
+			{
+				ScoreBoard scores = makeScoreboard(1);
+				scores.registerPlayer(player1->getName());
+
+				Assert::AreEqual(0, scores.board_.at(player1->getName()));
+				Assert::ExpectException<std::out_of_range>([&] { return scores.board_.at(player2->getName()); });
+			}
+			TEST_METHOD(hasWon_correctly_reports_winner)
+			{
+				ScoreBoard scores = makeScoreboard(1);
+				scores.registerPlayer(player1->getName());
+				scores.registerPlayer(player2->getName());
+
+				Assert::AreEqual(0, scores.board_.at(player1->getName()));
+			}
 		
-	}
+		
+	};
 	
 }

@@ -2,8 +2,11 @@
 #include <iosfwd>
 
 enum class Flux_suit { MERCURY, VENUS, MARS, JUPITER, SATURN };
+enum class suits_size  {size=5};
 enum class Flux_value {A, B, C, D, E};
+enum class values_size {size=5};
 enum class Flux_charge { NEGATIVE, POSITIVE};
+enum class charge_size {size=2};
 
 
 
