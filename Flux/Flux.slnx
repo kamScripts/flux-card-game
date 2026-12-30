@@ -4,5 +4,6 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="Flux/Flux.vcxproj" Id="0428359a-d175-4389-b1f7-a302325cd091" />
+  <Project Path="FluxLib/FluxLib.vcxproj" Id="a4975b80-e289-448e-9fa7-0d7e9b3fceb2" />
   <Project Path="FluxTest/FluxTest.vcxproj" />
 </Solution>

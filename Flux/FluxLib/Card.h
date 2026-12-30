@@ -35,6 +35,7 @@ public:
 
 	void setValue(Flux_value v) { val_ = v; }
 
+
 	void flip() { is_face_up_ = !(is_face_up_); }
 private:
 	Flux_suit suit_;
@@ -42,4 +43,6 @@ private:
 	Flux_value val_;
 	bool is_face_up_;
 };
+
+
 
