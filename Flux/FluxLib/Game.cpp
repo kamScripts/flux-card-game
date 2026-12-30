@@ -5,12 +5,12 @@
 
 Game::Game()
 {
-	registerPlayers();
+ 	register_players();
 }
 
-void Game::registerPlayers()
+void Game::register_players()
 {
-	bool isComputerPlaying = true;
+	bool is_computer_playing = true;
 	std::string name1;
 	std::string name2;
 
@@ -29,7 +29,7 @@ void Game::registerPlayers()
 		scores_.registerPlayer((name1));
 	} else
 	{
-		isComputerPlaying = false;
+		is_computer_playing = false;
 		std::cout << "Enter player name: ";
 		std::cin >> name1;
 		while (!scores_.registerPlayer(name1))
@@ -39,10 +39,8 @@ void Game::registerPlayers()
 			if (std::cin.eof())
 			{
 				std::cerr << "Input ended unexpectedly.\n";
-				std::exit(EXIT_FAILURE);
 			}
-			std::cin.clear();
-			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			
 		}
 		std::cout << "\n\tWelcome " << name1 << "!\n";
 	}
@@ -55,30 +53,27 @@ void Game::registerPlayers()
 		if (std::cin.eof())
 		{
 			std::cerr << "Input ended unexpectedly.\n";
-			std::exit(EXIT_FAILURE);
 		}
-		std::cin.clear();
-		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
 	std::cout << "\n\tWelcome " << name2 << "!\n";
 
-	players_.emplace_back(std::make_unique<Player>(name1, isComputerPlaying));
+	players_.emplace_back(std::make_unique<Player>(name1, is_computer_playing));
 	players_.emplace_back(std::make_unique<Player>(name2));
 }
 
-void Game::playRound(int roundNo, Player& p1, Player& p2)
+void Game::play_round(const int round_no, Player& p1, Player& p2)
 {
 
-	auto card1 = chooseCard(p1, roundNo);
-	auto card2 = chooseCard(p2, roundNo);
+	auto card1 = chooseCard(p1, round_no);
+	auto card2 = chooseCard(p2, round_no);
 	card1->flip();
 	card2->flip();
 	std::cout << '\t' << p1.getName() << ": " << *card1 << '\n' << std::string(20, ' ') << "VS\n";
 	std::cout << '\t' << p2.getName() << ": " << *card2 << '\n';
 
-	if (Player* winner = resolveRound(*card1, *card2, p1, p2, roundNo))
+	if (const Player* winner = resolveRound(*card1, *card2, p1, p2, round_no))
 	{
-		std::cout << winner->getName() << " wins round " << roundNo << '\n';
+		std::cout << winner->getName() << " wins round " << round_no << '\n';
 		scores_.addPoint(winner->getName());
 	}
 	else
@@ -97,30 +92,37 @@ void Game::playRound(int roundNo, Player& p1, Player& p2)
 	fluxDeck_.deal(p2);
 }
 
-std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo, std::istream& in, std::ostream& out)
+std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
+{
+	constexpr int low = static_cast<int>(Flux_value::A);
+	constexpr int high = static_cast<int>(Flux_value::E);
+
+	const int change = (round_no % 2 == 1) ? -1 : 1;
+	std::size_t best_index = 0;
+	int best_score = low - 1;
+	const int best_charge = (round_no % 2 == 1) ? 0 : 1;
+	for (std::size_t i = 0; i < player.size(); i++)
+	{
+		const int score = static_cast<int>(player.at(i).getValue()) + change;
+		//avoid the lowest on odd / the highest on even rounds,
+		//if cards value is better than previous card's value - swap.
+		if (
+			const int charge = static_cast<int>(player.at(i).getCharge());
+			score >= low && score <= high && 
+			(score > best_score || (score == best_score && charge == best_charge)))
+		{
+			best_score = score;
+			best_index = i;
+		}
+	}
+	return player.takeCard(best_index);
+}
+
+std::unique_ptr<Card> Game::chooseCard(Player& player, const int round_no, std::istream& in, std::ostream& out)
 {
 	if (player.isPC())
 	{
-		constexpr int low = static_cast<int>(Flux_value::A);
-		constexpr int high = static_cast<int>(Flux_value::E);
-
-		const int change = (rNo % 2 == 1) ? -1 : 1;
-		std::size_t bestIndex = 0;
-		int bestScore = low - 1;
-		int bestCharge = (rNo % 2 == 1) ? 0 : 1;
-		for (std::size_t i = 0; i < player.size(); i++)
-		{
-			const int score = static_cast<int>(player.at(i).getValue()) + change;
-			const int chrg = static_cast<int>(player.at(i).getCharge());
-			//avoid the lowest on odd / the highest on even rounds,
-			//if cards value is better than previous card's value - swap.
-			if (score >= low && score <= high && (score > bestScore || (score == bestScore && chrg == bestCharge)))
-			{
-				bestScore = score;
-				bestIndex = i;
-			}
-		}
-		return player.takeCard(bestIndex);
+		return computer_move(player, round_no);
 	}
 	player.flipCards();
 	out << player.getName() << "\n" << player;
@@ -246,7 +248,7 @@ void Game::play()
 	while (round_count <= 15)
 	{
 		std::cout << "\n\tRound no." << round_count << "\n\n";
-		playRound(round_count++, player1, player2);
+		play_round(round_count++, player1, player2);
 		if (scores_.hasWon(player1.getName()))
 		{
 			std::cout << player1.getName() << " wins the game!\n";
