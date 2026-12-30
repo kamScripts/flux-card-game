@@ -110,12 +110,14 @@ std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo)
 		const int change = (rNo % 2 == 1) ? -1 : 1;
 		std::size_t bestIndex = 0;
 		int bestScore = low - 1;
+		int bestCharge = (rNo % 2 == 1) ? 0 : 1;
 		for (std::size_t i = 0; i < player.size(); i++)
 		{
 			const int score = static_cast<int>(player.at(i).getValue()) + change;
+			const int chrg = static_cast<int>(player.at(i).getCharge());
 			//avoid the lowest on odd / the highest on even rounds,
 			//if cards value is better than previous card's value - swap.
-			if (score >= low && score <= high && score > bestScore)
+			if (score >= low && score <= high && (score > bestScore || (score == bestScore && chrg == bestCharge)))
 			{
 				bestScore = score;
 				bestIndex = i;
@@ -146,6 +148,13 @@ std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo)
 	}
 }
 
+int Game::get_distance(const Card& card1, const Card& card2)
+{
+	static constexpr int result[] = {0,1,2,-2,-1}; // one array through compile time.
+	const int distance = (static_cast<int>(card2.getSuit()) - static_cast<int>(card1.getSuit()) + 5) % 5;	
+	return result[distance];
+}
+
 Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Player& p2, int roundNo)
 {
 	constexpr int low = static_cast<int>(Flux_value::A);
@@ -161,17 +170,12 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 	if (out1 && out2) return nullptr;
 	if (out1) return &p2;
 	if (out2) return &p1;
-	//Stage 2
+	
 	std::cout << p1.getName() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
 		<< p2.getName() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
-
 	std::cout << "Values of both cards changed by (" << change << ")\n\n\tStage 2 - Suits comparison\n";
-
-	static constexpr int result[] = {0,1,2,-2,-1}; // one array through compile time.
-	const int distance = (static_cast<int>(card2.getSuit()) - static_cast<int>(card1.getSuit()) + 5) % 5;
-	const int bonus = result[distance];
-
-
+	//Stage 2
+	int bonus = get_distance(card1, card2);
 	if (bonus > 0)
 	{
 		p1_score += bonus;
@@ -192,8 +196,32 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 	std::cout << "\n\n\tStage 3 - Let's compare values again!\n";
 	if (p1_score == p2_score)
 	{
+		const int chrg1 = static_cast<int>(card1.getCharge());
+		const int chrg2 = static_cast<int>(card2.getCharge());
 		std::cout << "Both values are equal! Let's compare charges...\n";
-		return nullptr; //TODO:compare charges
+
+		if (chrg1 == chrg2)
+		{
+			std::cout << "\n\tDRAW! Both have cards have equal charge.\n";
+			return nullptr;
+		}
+		if (change < 0)
+		{
+			if (chrg1 < chrg2)
+			{
+				std::cout << "\n\t" << p1.getName() << " wins!";
+				return &p1;
+			}
+			std::cout << "\n\t" << p2.getName() << " wins!";
+			return &p2;
+		}
+		if (chrg1 > chrg2)
+		{
+			std::cout << "\n\t" << p1.getName() << " wins!";
+			return &p1;
+		}
+		std::cout << "\n\t" << p2.getName() << " wins!";
+		return &p2;
 	}
 	return p1_score > p2_score ? &p1 : &p2;
 }
