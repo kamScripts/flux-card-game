@@ -150,6 +150,15 @@ std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo, std::istream& in
 	}
 }
 
+/**
+ * Stage 2 helper.Uses modular arithmetic to find distance between suits
+ * Returns 0 - Cards have the same suit.
+ * Returns 1 || 2 - Card1 narrow || decisive win.
+ * Return -1 || -2 - Card2 narrow || decisive win.
+ * @param card1 - Card constant reference
+ * @param card2 - Card constant reference
+ * @return int - distance between items.
+ */
 int Game::get_distance(const Card& card1, const Card& card2)
 {
 	static constexpr int result[] = {0,1,2,-2,-1}; // one array through compile time.

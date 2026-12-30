@@ -5,8 +5,16 @@
 #include "Card.h"
 #include "Hand.h"
 
+namespace FluxTest
+{
+	class DeckTest;
+}
+
+
 class Deck
 {
+	//to call Deck private from the unit test.
+	friend class FluxTest::DeckTest;
 public:
 	/**
 	 * @brief Reserves memory for a new deck (cards) and discarded pile (played),
@@ -36,8 +44,6 @@ public:
 	* @param flip Optional cards flip to see their face.
 	*/
 	void printDeck(bool flip=true);
-
-	int cards_size() const { return static_cast<int>(cards.size()); }
 
 private:
 	std::vector<std::unique_ptr<Card>> cards; //Deck of card.
