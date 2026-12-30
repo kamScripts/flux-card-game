@@ -66,13 +66,11 @@ void Game::registerPlayers()
 	players_.emplace_back(std::make_unique<Player>(name2));
 }
 
-void Game::playRound(int roundNo)
+void Game::playRound(int roundNo, Player& p1, Player& p2)
 {
-	Player& p1 = *players_.at(0);
-	Player& p2 = *players_.at(1);
 
-	auto card1 = chooseCard(p1);
-	auto card2 = chooseCard(p2);
+	auto card1 = chooseCard(p1, roundNo);
+	auto card2 = chooseCard(p2, roundNo);
 	card1->flip();
 	card2->flip();
 	std::cout << p1.getName() << ": " << *card1 << "\n\tVS\n";
@@ -97,12 +95,33 @@ void Game::playRound(int roundNo)
 	fluxDeck_.deal(p2);
 }
 
-std::unique_ptr<Card> Game::chooseCard(Player& player)
+std::unique_ptr<Card> Game::chooseCard(Player& player, int rNo)
 {
 	//TODO: add logic 
 	if (player.isPC())
 	{
-		return player.takeCard(0);
+		player.flipCards();
+		std::cout << player.getName() << '\n' << player << '\n';
+		player.flipCards();
+
+		constexpr int low = static_cast<int>(Flux_value::A);
+		constexpr int high = static_cast<int>(Flux_value::E);
+
+		const int change = (rNo % 2 == 1) ? -1 : 1;
+		std::size_t bestIndex = 0;
+		int bestScore = low - 1;
+		for (std::size_t i = 0; i < player.size(); i++)
+		{
+			const int score = static_cast<int>(player.at(i).getValue()) + change;
+			//avoid the lowest on odd / the highest on even rounds,
+			//if cards value is better than previous card's value - swap.
+			if (score >= low && score <= high && score > bestScore)
+			{
+				bestScore = score;
+				bestIndex = i;
+			}
+		}
+		return player.takeCard(bestIndex);
 	}
 	player.flipCards();
 	std::cout << player.getName() << "\n" << player;
@@ -138,6 +157,7 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 
 	const bool out1 = p1_score < low || p1_score > high;
 	const bool out2 = p2_score < low || p2_score > high;
+	//TODO: add messages on early round exit.
 	if (out1 && out2) return nullptr;
 	if (out1) return &p2;
 	if (out2) return &p1;
@@ -180,17 +200,19 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 
 void Game::play()
 {
+	Player& player1 = *players_.at(0);
+	Player& player2 = *players_.at(1);
 	for (int i=0; i<5; i++)
 	{
-		fluxDeck_.deal(*players_.at(0));
-		fluxDeck_.deal(*players_.at(1));
+		fluxDeck_.deal(player1);
+		fluxDeck_.deal(player2);
 	}
 	int round_count = 1;
 	//TODO: change loop condition and add an escape 
 	while (round_count < 5)
 	{
 		std::cout << "\n\tRound no." << round_count << "\n\n";
-		playRound(round_count++);
+		playRound(round_count++, player1, player2);
 
 	}
 
