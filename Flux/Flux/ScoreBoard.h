@@ -3,7 +3,6 @@
 #include <map>
 
 class ScoreBoard
-
 {
 public:
 	ScoreBoard(int winningScore = 5);

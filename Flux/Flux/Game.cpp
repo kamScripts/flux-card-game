@@ -83,6 +83,8 @@ void Game::playRound(int roundNo, Player& p1, Player& p2)
 	}
 	else
 	{
+		scores_.addPoint(p1.getName());
+		scores_.addPoint(p2.getName());
 		std::cout << "Draw\n";
 	}
 	scores_.displayBoard();
@@ -196,18 +198,18 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 	std::cout << "\n\n\tStage 3 - Let's compare values again!\n";
 	if (p1_score == p2_score)
 	{
-		const int chrg1 = static_cast<int>(card1.getCharge());
-		const int chrg2 = static_cast<int>(card2.getCharge());
+		const int chrg_card_1 = static_cast<int>(card1.getCharge());
+		const int chrg_card_2 = static_cast<int>(card2.getCharge());
 		std::cout << "Both values are equal! Let's compare charges...\n";
 
-		if (chrg1 == chrg2)
+		if (chrg_card_1 == chrg_card_2)
 		{
 			std::cout << "\n\tDRAW! Both have cards have equal charge.\n";
 			return nullptr;
 		}
 		if (change < 0)
 		{
-			if (chrg1 < chrg2)
+			if (chrg_card_1 < chrg_card_2)
 			{
 				std::cout << "\n\t" << p1.getName() << " wins!";
 				return &p1;
@@ -215,7 +217,7 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 			std::cout << "\n\t" << p2.getName() << " wins!";
 			return &p2;
 		}
-		if (chrg1 > chrg2)
+		if (chrg_card_1 > chrg_card_2)
 		{
 			std::cout << "\n\t" << p1.getName() << " wins!";
 			return &p1;
@@ -236,12 +238,22 @@ void Game::play()
 		fluxDeck_.deal(player2);
 	}
 	int round_count = 1;
-	//TODO: change loop condition and add an escape 
-	while (round_count < 5)
+	//TODO: add early escape from a game.  
+	while (round_count <= 15)
 	{
 		std::cout << "\n\tRound no." << round_count << "\n\n";
 		playRound(round_count++, player1, player2);
-
+		if (scores_.hasWon(player1.getName()))
+		{
+			std::cout << player1.getName() << " wins the game!\n";
+			return;
+		}
+		if (scores_.hasWon(player2.getName()))
+		{
+			std::cout << player2.getName() << " wins the game!\n";
+			return;
+		}
 	}
+	std::cout << "That was last round. Thank you for a game!\n";
 
 }
