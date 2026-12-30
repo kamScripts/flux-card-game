@@ -82,7 +82,10 @@ void Deck::refill()
 	
 }
 
-void Deck::collect(std::unique_ptr<Card>& pCard)
+void Deck::collect(std::unique_ptr<Card> pCard)
 {
-	played.push_back(std::move(pCard));
+	if (pCard)
+	{
+		played.push_back(std::move(pCard));
+	}
 }

@@ -1,5 +1,5 @@
 // Flux.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+
 
 #include <iostream>
 
@@ -13,6 +13,7 @@ int main()
 {
     auto g = Game();
     g.play();
+    std::cout << "Game finished. See you next time!";
 
     return EXIT_SUCCESS;
 }
@@ -22,7 +23,7 @@ std::ostream& operator<<(std::ostream& os, const Card& aCard)
 	if (aCard.getIsFaceUp())
     {
 	    const std::string charge[] = {"Negative", "Positive"};
-	    const char value[] = {'A', 'B', 'C', 'D', 'E', 'F', 'G'};
+	    const char value[] = {'A', 'B', 'C', 'D', 'E'};
 	    const std::string suit[] = {"Mercury", "Venus", "Mars", "Jupiter", "Saturn"};
 	    os << value[static_cast<int>(aCard.getValue())] << "-" << suit[static_cast<int>(aCard.getSuit())]
     	   << "-" << charge[static_cast<int>(aCard.getCharge())];
@@ -46,10 +47,10 @@ std::ostream& operator<<(std::ostream& os, const Hand& aHand)
     } else
     {
         std::vector<std::unique_ptr<Card>>::const_iterator pCard;
-        os << "| ";
+        os << "\t| ";
         for (pCard = aHand.cards.begin(); pCard != aHand.cards.end(); ++pCard)
         {
-            os << *(*pCard) << " | ";
+            os  << *(*pCard) << " | ";
         }
     }
     return os;

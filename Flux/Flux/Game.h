@@ -17,6 +17,8 @@ private:
 
 	std::vector<std::unique_ptr<Player>> players_;	
 	void playRound(int roundNo);
+	std::unique_ptr<Card> chooseCard(Player& player);
+	Player* resolveRound(const Card& card1, const Card& card2, Player& p1, Player& p2, int roundNo);
 	void registerPlayers();
 };
 

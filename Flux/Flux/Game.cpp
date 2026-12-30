@@ -1,6 +1,7 @@
 #include "Game.h"
 
 #include <iostream>
+#include <utility>
 
 Game::Game()
 {
@@ -35,9 +36,15 @@ void Game::registerPlayers()
 		{
 			std::cout << "Name in use. please select new name: ";
 			std::cin >> name1;
-			
+			if (std::cin.eof())
+			{
+				std::cerr << "Input ended unexpectedly.\n";
+				std::exit(EXIT_FAILURE);
+			}
+			std::cin.clear();
+			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 		}
-		std::cout << "Welcome " << name1 << "!\n";
+		std::cout << "\n\tWelcome " << name1 << "!\n";
 	}
 	std::cout << "Enter player name: ";
 	std::cin >> name2;
@@ -45,8 +52,15 @@ void Game::registerPlayers()
 	{
 		std::cout << "Name in use. please select new name: ";
 		std::cin >> name2;
+		if (std::cin.eof())
+		{
+			std::cerr << "Input ended unexpectedly.\n";
+			std::exit(EXIT_FAILURE);
+		}
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
-	std::cout << "Welcome " << name2 << "!\n";
+	std::cout << "\n\tWelcome " << name2 << "!\n";
 
 	players_.emplace_back(std::make_unique<Player>(name1, isComputerPlaying));
 	players_.emplace_back(std::make_unique<Player>(name2));
@@ -54,126 +68,114 @@ void Game::registerPlayers()
 
 void Game::playRound(int roundNo)
 {
-	//Stage 1
-	std::unique_ptr<Card> p1Card;
-	std::unique_ptr<Card> p2Card;
-	// Reference to both players
 	Player& p1 = *players_.at(0);
 	Player& p2 = *players_.at(1);
 
-	
-	//TODO: reconsider enclosing revealing cards into a func
-	if (p1.isPC())
+	auto card1 = chooseCard(p1);
+	auto card2 = chooseCard(p2);
+	card1->flip();
+	card2->flip();
+	std::cout << p1.getName() << ": " << *card1 << "\n\tVS\n";
+	std::cout << p2.getName() << ": " << *card2 << '\n';
+
+	if (Player* winner = resolveRound(*card1, *card2, p1, p2, roundNo))
 	{
-		std::cout << p1 << '\n'; //Print opponent hand facing down.
-		
-				// TODO: implement computer move
-		p1Card = p1.takeCard(0);
-		p1Card->flip();
-		std::cout << p1.getName() << " played: \n" << p1Card << '\n';
-		
+		std::cout << winner->getName() << " wins round " << roundNo << '\n';
+		scores_.addPoint(winner->getName());
 	}
 	else
-	{	
-		p1.flipCards();	 //Reveal user hand	
-		std::cout << p1.getName() << ":\n" << p1 ;
-
-		int user1Move;
-		std::cout << p1.getName() << ", which card would you like to play? (1-5): ";
-		std::cin >> user1Move;
-		p1Card = p1.takeCard(user1Move);
+	{
+		std::cout << "Draw\n";
 	}
-	p2.flipCards();	 //Reveal user hand	
-	std::cout << p2.getName() << ":\n" << p1;
-
-	int user2Move;
-	std::cout << p2.getName() << ", which card would you like to play? (1-5): ";
-	std::cin >> user2Move;
-	p2Card = p2.takeCard(user2Move);
-	// Cast enumeration class to int.
-	int p1Value = static_cast<int>(p1Card->getValue());
-	int p2Value = static_cast<int>(p1Card->getValue());
-	// increment values on even and decrement on odd  rounds and test early return conditions.
-	if (roundNo  % 2 > 0)
-	{	
-		
-		--p1Value;
-		--p2Value;
-		if (p1Value < 1 && p2Value < 1)
-		{
-			std::cout << "DRAW! proceeding to the next round... \n";
-			return;
-		}
-		if (p1Value < 1)
-		{
-			std::cout << p2.getName() << " wins  round " << roundNo << "\n";
-			scores_.addPoint(p2.getName());
-			return;
-		}
-		if (p2Value < 1)
-		{
-			std::cout << p1.getName() << " wins  round " << roundNo << "\n";
-			scores_.addPoint(p1.getName());
-			return;
-		}
-	} else
-	{
-		++p1Value;
-		++p2Value;
-		if (p1Value > 4 && p2Value > 4)
-		{
-			std::cout << "DRAW! proceeding to the next round... \n";
-			return;
-		}
-		if (p1Value > 4)
-		{
-			std::cout << p2.getName() << " wins  round " << roundNo << "\n";
-			scores_.addPoint(p2.getName());
-			return;
-		}
-		if (p2Value > 4)
-		{
-			std::cout << p1.getName() << " wins  round " << roundNo << "\n";
-			scores_.addPoint(p1.getName());
-			return;
-		}
-	}
-	// Update played cards values.
-	p1Card->setValue(static_cast<Flux_value>(p1Value));
-	p1Card->setValue(static_cast<Flux_value>(p1Value));
-
-	//Stage 2
-	std::cout << p1.getName() << ": " << p1Card << '\n';
-	std::cout << "\tVS\n";
-	std::cout << p2.getName() << ": " << p2Card << '\n';
-	const int diff = static_cast<int>(p1Card->getSuit()) - static_cast<int>(p2Card->getSuit());
-	const int distance = (diff +5) % 5;
-
-	if (distance > 0)
-	{
-		std::cout << p1.getName() << " gains bonus points\n";
-		p1Value += distance;
-	} else if (distance < 0)
-	{
-		std::cout << p2.getName() << " gains bonus points\n";
-		p2Value += -(distance);
-	} else
-	{
-		std::cout << "DRAW!\n";
-	}
-	std::cout << "Proceeding to stage 3...";
-
-	p1Card->setValue(static_cast<Flux_value>(p1Value));
-	p1Card->setValue(static_cast<Flux_value>(p1Value));
-
-	//Stage 3
-	std::cout << p1.getName() << ": " << p1Card << '\n';
-	std::cout << "\tVS\n";
-	std::cout << p2.getName() << ": " << p2Card << '\n';
-
-	p1Value > p2Value ? scores_.addPoint(p1.getName()) : scores_.addPoint(p2.getName());
 	scores_.displayBoard();
 
+	card1->flip();
+	card2->flip();
+	fluxDeck_.collect(std::move(card1));
+	fluxDeck_.collect(std::move(card2));
+	fluxDeck_.deal(p1);
+	fluxDeck_.deal(p2);
+}
+
+std::unique_ptr<Card> Game::chooseCard(Player& player)
+{
+	//TODO: add logic 
+	if (player.isPC())
+	{
+		return player.takeCard(0);
+	}
+	player.flipCards();
+	std::cout << player.getName() << "\n" << player;
+	player.flipCards();
+
+	int move = 0;
+	while (true)
+	{
+		std::cout << "\nSelect card to play(1-" << player.size() << "): ";
+		//clang.tidy: comparison unsigned == signed.
+		if (std::cin >> move && move >= 1 && std::cmp_less_equal(move, player.size()))
+		{
+			return player.takeCard(move - 1);
+		}
+		if (std::cin.eof())
+		{
+			std::cerr << "Input ended unexpectedly.\n";
+			std::exit(EXIT_FAILURE);
+		}
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	}
+}
+
+Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Player& p2, int roundNo)
+{
+	constexpr int low = static_cast<int>(Flux_value::A);
+	constexpr int high = static_cast<int>(Flux_value::E);
+	//Stage 1
+	const int change = (roundNo % 2 == 1) ? -1 : 1;
+	int p1_score = static_cast<int>(card1.getValue()) + change;
+	int p2_score = static_cast<int>(card2.getValue()) + change;
+
+	const bool out1 = p1_score < low || p1_score > high;
+	const bool out2 = p2_score < low || p2_score > high;
+	if (out1 && out2) return nullptr;
+	if (out1) return &p2;
+	if (out2) return &p1;
+	//Stage 2
+	std::cout << p1.getName() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
+		<< p2.getName() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
+
+	std::cout << "Values of both cards changed by (" << change << ")\n\n\tStage 2 - Suits comparison\n";
+
+	static constexpr int result[] = {0,1,2,-2,-1}; // one array through compile time.
+	const int distance = (static_cast<int>(card2.getSuit()) - static_cast<int>(card1.getSuit()) + 5) % 5;
+	const int bonus = result[distance];
+
+
+	if (bonus > 0)
+	{
+		p1_score += bonus;
+		std::cout << p1.getName() << " gains advantage by " << bonus << "!\n";
+	}
+	else if (bonus < 0)
+	{
+		p2_score -= bonus;
+		std::cout << p2.getName() << " gains advantage by " << -bonus << "!\n";
+	}
+	else
+	{
+		std::cout << "Same suit, no advantage.\n";
+	}
+
+	std::cout << p1.getName() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
+			  << p2.getName() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
+	std::cout << "\n\n\tStage 3 - Let's compare values again!\n";
+	if (p1_score == p2_score)
+	{
+		std::cout << "Both values are equal! Let's compare charges...\n";
+		return nullptr; //TODO:compare charges
+	}
+	return p1_score > p2_score ? &p1 : &p2;
 }
 
 void Game::play()
@@ -184,10 +186,12 @@ void Game::play()
 		fluxDeck_.deal(*players_.at(1));
 	}
 	int round_count = 1;
+	//TODO: change loop condition and add an escape 
 	while (round_count < 5)
 	{
-		std::cout << "Round no." << round_count << '\n';
+		std::cout << "\n\tRound no." << round_count << "\n\n";
 		playRound(round_count++);
+
 	}
 
 }

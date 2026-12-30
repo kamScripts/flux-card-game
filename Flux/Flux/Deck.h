@@ -30,7 +30,7 @@ public:
 	* @brief Refill empty played
 	*/
 	void refill();
-	void collect(std::unique_ptr<Card>& pCard);
+	void collect(std::unique_ptr<Card> pCard);
 	/**
 	* @brief Test method - to verify size of cards vector and shuffle method.
 	* @param flip Optional cards flip to see their face.
