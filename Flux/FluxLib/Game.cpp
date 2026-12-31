@@ -8,52 +8,54 @@ Game::Game()
  	register_players();
 }
 
+std::string Game::read_token()
+{
+	std::string input;
+	if (!(std::cin >> input))
+	{
+		throw std::runtime_error("Input ended unexpectedly.");
+	}
+	return input;
+}
+
 void Game::register_players()
 {
 	bool is_computer_playing = true;
 	std::string name1;
 	std::string name2;
 
-	std::string userInput;
+	std::string user_input;
 
-	while (userInput != "y" && userInput != "n" && userInput != "Y" && userInput != "N")
+	while (user_input != "y" && user_input != "n" && user_input != "Y" && user_input != "N")
 	{
 		std::cout << "Would you like to play against Computer? (y/n): ";
-		std::cin >> userInput;
+		user_input = read_token();
 		std::cout << '\n';
 	}
 	
-	if (userInput == "y" || userInput == "Y")
+	if (user_input == "y" || user_input == "Y")
 	{
 		name1 = "Computer";
-		scores_.registerPlayer((name1));
+		scores_.register_player((name1));
 	} else
 	{
 		is_computer_playing = false;
 		std::cout << "Enter player name: ";
-		std::cin >> name1;
-		while (!scores_.registerPlayer(name1))
+		name1 = read_token();
+		while (!scores_.register_player(name1))
 		{
 			std::cout << "Name in use. please select new name: ";
-			std::cin >> name1;
-			if (std::cin.eof())
-			{
-				std::cerr << "Input ended unexpectedly.\n";
-			}
+			name1 = read_token();
 			
 		}
 		std::cout << "\n\tWelcome " << name1 << "!\n";
 	}
 	std::cout << "Enter player name: ";
-	std::cin >> name2;
-	while (!scores_.registerPlayer(name2))
+	name2 = read_token();
+	while (!scores_.register_player(name2))
 	{
 		std::cout << "Name in use. please select new name: ";
-		std::cin >> name2;
-		if (std::cin.eof())
-		{
-			std::cerr << "Input ended unexpectedly.\n";
-		}
+		name2 = read_token();
 	}
 	std::cout << "\n\tWelcome " << name2 << "!\n";
 
@@ -64,32 +66,38 @@ void Game::register_players()
 void Game::play_round(const int round_no, Player& p1, Player& p2)
 {
 
-	auto card1 = chooseCard(p1, round_no);
-	auto card2 = chooseCard(p2, round_no);
+	auto card1 = select_card(p1, round_no);
+	auto card2 = select_card(p2, round_no);
 	card1->flip();
 	card2->flip();
-	std::cout << '\t' << p1.getName() << ": " << *card1 << '\n' << std::string(20, ' ') << "VS\n";
-	std::cout << '\t' << p2.getName() << ": " << *card2 << '\n';
-
-	if (const Player* winner = resolveRound(*card1, *card2, p1, p2, round_no))
+	std::cout << '\t' << p1.get_name() << ": " << *card1 << '\n' << std::string(20, ' ') << "VS\n";
+	std::cout << '\t' << p2.get_name() << ": " << *card2 << '\n';
+	try
 	{
-		std::cout << winner->getName() << " wins round " << round_no << '\n';
-		scores_.addPoint(winner->getName());
-	}
-	else
-	{
-		scores_.addPoint(p1.getName());
-		scores_.addPoint(p2.getName());
-		std::cout << "Draw\n";
-	}
-	scores_.displayBoard();
 
-	card1->flip();
-	card2->flip();
-	fluxDeck_.collect(std::move(card1));
-	fluxDeck_.collect(std::move(card2));
-	fluxDeck_.deal(p1);
-	fluxDeck_.deal(p2);
+		if (const Player* winner = resolve_round(*card1, *card2, p1, p2, round_no))
+		{
+			std::cout << winner->get_name() << " wins round " << round_no << '\n';
+			scores_.add_point(winner->get_name());
+		}
+		else
+		{
+			scores_.add_point(p1.get_name());
+			scores_.add_point(p2.get_name());
+			std::cout << "Draw\n";
+		}
+		scores_.display_board();
+
+		card1->flip();
+		card2->flip();
+		fluxDeck_.collect(std::move(card1));
+		fluxDeck_.collect(std::move(card2));
+		fluxDeck_.deal(p1);
+		fluxDeck_.deal(p2);
+	} catch (std::logic_error&)
+	{
+		throw;
+	}
 }
 
 std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
@@ -118,20 +126,20 @@ std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
 	return player.takeCard(best_index);
 }
 
-std::unique_ptr<Card> Game::chooseCard(Player& player, const int round_no, std::istream& in, std::ostream& out)
+std::unique_ptr<Card> Game::select_card(Player& player, const int round_no, std::istream& in)
 {
-	if (player.isPC())
+	if (player.is_pc())
 	{
 		return computer_move(player, round_no);
 	}
 	player.flipCards();
-	out << player.getName() << "\n" << player;
+	std::cout << player.get_name() << "\n" << player;
 	player.flipCards();
 
 	int move = 0;
 	while (true)
 	{
-		out << "\nSelect card to play(1-" << player.size() << "): ";
+		std::cout << "\nSelect card to play(1-" << player.size() << "): ";
 		//clang.tidy: comparison unsigned == signed.
 		if (in >> move && move >= 1 && std::cmp_less_equal(move, player.size()))
 		{
@@ -139,8 +147,8 @@ std::unique_ptr<Card> Game::chooseCard(Player& player, const int round_no, std::
 		}
 		if (in.eof())
 		{
-			std::cerr << "Input ended unexpectedly.\n";
-			std::exit(EXIT_FAILURE);
+			throw std::runtime_error("Input ended unexpectedly.\n");
+			
 		}
 		in.clear();
 		in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -163,12 +171,12 @@ int Game::get_distance(const Card& card1, const Card& card2)
 	return result[distance];
 }
 
-Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Player& p2, int roundNo)
+Player* Game::resolve_round(const Card& card1, const Card& card2, Player& p1, Player& p2, const int round_no)
 {
 	constexpr int low = static_cast<int>(Flux_value::A);
 	constexpr int high = static_cast<int>(Flux_value::E);
 	//Stage 1
-	const int change = (roundNo % 2 == 1) ? -1 : 1;
+	const int change = (round_no % 2 == 1) ? -1 : 1;
 	int p1_score = static_cast<int>(card1.getValue()) + change;
 	int p2_score = static_cast<int>(card2.getValue()) + change;
 
@@ -179,28 +187,28 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 	if (out1) return &p2;
 	if (out2) return &p1;
 	
-	std::cout << p1.getName() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
-		<< p2.getName() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
+	std::cout << p1.get_name() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
+		<< p2.get_name() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
 	std::cout << "Values of both cards changed by (" << change << ")\n\n\tStage 2 - Suits comparison\n";
 	//Stage 2
 	int bonus = get_distance(card1, card2);
 	if (bonus > 0)
 	{
 		p1_score += bonus;
-		std::cout << p1.getName() << " gains advantage by " << bonus << "!\n";
+		std::cout << p1.get_name() << " gains advantage by " << bonus << "!\n";
 	}
 	else if (bonus < 0)
 	{
 		p2_score -= bonus;
-		std::cout << p2.getName() << " gains advantage by " << -bonus << "!\n";
+		std::cout << p2.get_name() << " gains advantage by " << -bonus << "!\n";
 	}
 	else
 	{
 		std::cout << "Same suit, no advantage.\n";
 	}
 
-	std::cout << p1.getName() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
-			  << p2.getName() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
+	std::cout << p1.get_name() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
+			  << p2.get_name() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
 	std::cout << "\n\n\tStage 3 - Let's compare values again!\n";
 	if (p1_score == p2_score)
 	{
@@ -217,18 +225,18 @@ Player* Game::resolveRound(const Card& card1, const Card& card2, Player& p1, Pla
 		{
 			if (chrg_card_1 < chrg_card_2)
 			{
-				std::cout << "\n\t" << p1.getName() << " wins!";
+				std::cout << "\n\t" << p1.get_name() << " wins!";
 				return &p1;
 			}
-			std::cout << "\n\t" << p2.getName() << " wins!";
+			std::cout << "\n\t" << p2.get_name() << " wins!";
 			return &p2;
 		}
 		if (chrg_card_1 > chrg_card_2)
 		{
-			std::cout << "\n\t" << p1.getName() << " wins!";
+			std::cout << "\n\t" << p1.get_name() << " wins!";
 			return &p1;
 		}
-		std::cout << "\n\t" << p2.getName() << " wins!";
+		std::cout << "\n\t" << p2.get_name() << " wins!";
 		return &p2;
 	}
 	return p1_score > p2_score ? &p1 : &p2;
@@ -248,15 +256,16 @@ void Game::play()
 	while (round_count <= 15)
 	{
 		std::cout << "\n\tRound no." << round_count << "\n\n";
+
 		play_round(round_count++, player1, player2);
-		if (scores_.hasWon(player1.getName()))
+		if (scores_.has_won(player1.get_name()))
 		{
-			std::cout << player1.getName() << " wins the game!\n";
+			std::cout << player1.get_name() << " wins the game!\n";
 			return;
 		}
-		if (scores_.hasWon(player2.getName()))
+		if (scores_.has_won(player2.get_name()))
 		{
-			std::cout << player2.getName() << " wins the game!\n";
+			std::cout << player2.get_name() << " wins the game!\n";
 			return;
 		}
 	}

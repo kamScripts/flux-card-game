@@ -2,14 +2,13 @@
 
 #include <iostream>
 
-ScoreBoard::ScoreBoard(int winningScore) : winningScore_(winningScore) {}
+ScoreBoard::ScoreBoard(const int winning_score) : winning_score_(winning_score) {}
 
-void ScoreBoard::addPoint(const std::string& name)
+void ScoreBoard::add_point(const std::string& name)
 {
 	try
 	{
-		int& score = ++board_.at(name);
-		if (score > winningScore_)
+		if (const int& score = ++board_.at(name); score > winning_score_)
 		{
 			throw std::logic_error("Player has already reached the winning score.");
 		}
@@ -19,12 +18,12 @@ void ScoreBoard::addPoint(const std::string& name)
 	}
 }
 
-bool ScoreBoard::hasWon(const std::string& name) const
+bool ScoreBoard::has_won(const std::string& name) const
 {
-	return board_.at(name) >= winningScore_;
+	return board_.at(name) >= winning_score_;
 }
 
-void ScoreBoard::displayBoard() const
+void ScoreBoard::display_board() const
 {
 	for (auto iter = board_.cbegin();iter != board_.cend(); ++iter)
 	{

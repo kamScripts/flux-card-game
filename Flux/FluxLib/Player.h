@@ -12,12 +12,12 @@ public:
 
 	std::unique_ptr<Card> play(std::size_t index) { return takeCard(index); }
 
-	const std::string& getName() const { return name_; }
+	const std::string& get_name() const { return name_; }
 
-	bool isPC() const { return isPC_; }
+	bool is_pc() const { return is_pc_; }
 	
 private:
 	std::string name_;
-	bool isPC_;
+	bool is_pc_;
 };
 

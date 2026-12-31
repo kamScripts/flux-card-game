@@ -4,10 +4,15 @@
 #include <set>
 #include <tuple>
 
+
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace FluxTest
 {
+	static auto makeCard(Flux_suit suit, Flux_value value, Flux_charge charge)
+	{
+		return Card(suit, value, charge);
+	}
 	TEST_CLASS(DeckTest)
 	{
 		std::unique_ptr<Deck> deck;
@@ -87,14 +92,12 @@ namespace FluxTest
 	{
 		std::unique_ptr<Player> player1;
 		std::unique_ptr<Player> player2;
+
 	public:
-		static auto makeCard(Flux_suit suit, Flux_value value,Flux_charge charge)
-		{
-			return Card(suit, value, charge);
-		}
+		
 		Player* resolve_round(Card card1, Card card2, int round_no) const
 		{
-			Player* winner = Game::resolveRound(
+			Player* winner = Game::resolve_round(
 				card1,
 				card2,
 				*player1,
@@ -107,6 +110,8 @@ namespace FluxTest
 		{
 			player1 = std::make_unique<Player>("p1");
 			player2 = std::make_unique<Player>("p2");
+
+			
 		}
 		TEST_METHOD_CLEANUP(Teardown)
 		{
@@ -150,6 +155,16 @@ namespace FluxTest
 			);
 			Assert::IsTrue(winner == player1.get());
 		}
+		TEST_METHOD(select_card_invalid_choice_then_valid)
+		{
+			player1->add(std::make_unique<Card>(makeCard(Flux_suit::MERCURY, Flux_value::A, Flux_charge::NEGATIVE)));
+			std::istringstream in("aaa\n8\n1\n");
+			const auto choice = Game::select_card((*player1), 1, in);
+
+			Assert::IsTrue(choice != nullptr);
+			Assert::AreEqual(0, static_cast<int>(player1->size()));
+		}
+
 	};
 	TEST_CLASS(ScoreboardTest)
 	{
@@ -173,21 +188,54 @@ namespace FluxTest
 			TEST_METHOD(scores_register_users)
 			{
 				ScoreBoard scores = makeScoreboard(1);
-				scores.registerPlayer(player1->getName());
+				scores.register_player(player1->get_name());
 
-				Assert::AreEqual(0, scores.board_.at(player1->getName()));
-				Assert::ExpectException<std::out_of_range>([&] { return scores.board_.at(player2->getName()); });
+				Assert::AreEqual(0, scores.board_.at(player1->get_name()));
+				Assert::ExpectException<std::out_of_range>([&] { return scores.board_.at(player2->get_name()); });
 			}
 			TEST_METHOD(hasWon_correctly_reports_winner)
 			{
 				ScoreBoard scores = makeScoreboard(1);
-				scores.registerPlayer(player1->getName());
-				scores.registerPlayer(player2->getName());
+				scores.register_player(player1->get_name());
+				scores.register_player(player2->get_name());
 
-				Assert::AreEqual(0, scores.board_.at(player1->getName()));
+				Assert::AreEqual(0, scores.board_.at(player1->get_name()));
 			}
 		
 		
+	};
+	TEST_CLASS(ComputerMovesTest)
+	{
+		std::unique_ptr<Player> pc_player_;
+
+
+
+	public:
+		TEST_METHOD_INITIALIZE(SetUp)
+		{
+			pc_player_ = std::make_unique<Player>("pc", true);
+			
+		}
+		TEST_METHOD_CLEANUP(Teardown)
+		{
+			pc_player_.reset();
+		}
+		TEST_METHOD(computer_avoids_stage_1_elimination)
+		{			
+			pc_player_->add(std::make_unique<Card>(Flux_suit::MARS, Flux_value::A, Flux_charge::POSITIVE));
+			pc_player_->add(std::make_unique<Card>(Flux_suit::MARS, Flux_value::C, Flux_charge::NEGATIVE));
+			auto choice = Game::computer_move(*pc_player_, 2);
+			Assert::IsTrue(choice->getValue() == Flux_value::C);
+
+		}
+
+		TEST_METHOD(computer_prefers_positive_on_even_round)
+		{
+			pc_player_->add(std::make_unique<Card>(Flux_suit::JUPITER, Flux_value::C, Flux_charge::NEGATIVE));
+			pc_player_->add(std::make_unique<Card>(Flux_suit::MARS, Flux_value::C, Flux_charge::POSITIVE));
+			auto choice = Game::computer_move(*pc_player_, 2);
+			Assert::IsTrue(choice->getCharge() == Flux_charge::POSITIVE);
+		}
 	};
 	
 }
