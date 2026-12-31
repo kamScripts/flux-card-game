@@ -1,13 +1,19 @@
 #include "Game.h"
-
+#include <array>
 #include <iostream>
-#include <utility>
 
+/**
+ * Class constructor 
+ */
 Game::Game()
 {
- 	register_players();
+	register_players();
 }
 
+/**
+ * Calls input characters input and returns as string
+ * @return std::string token
+ */
 std::string Game::read_token()
 {
 	std::string input;
@@ -18,13 +24,24 @@ std::string Game::read_token()
 	return input;
 }
 
-void Game::register_players()
+/**
+ * Safely lowers char, ensures matching types before conversion.
+ * @param ch: Character to lower
+ * @return lowercase character
+ */
+char Game::my_to_lower(const char ch)
 {
-	bool is_computer_playing = true;
-	std::string name1;
-	std::string name2;
+	return static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+}
 
+/**
+ * Prompts game type (PvP/PvE) and usernames.
+ * @return Array of player names
+ */
+std::array<std::string, 2> Game::get_player_names()
+{
 	std::string user_input;
+
 
 	while (user_input != "y" && user_input != "n" && user_input != "Y" && user_input != "N")
 	{
@@ -32,40 +49,55 @@ void Game::register_players()
 		user_input = read_token();
 		std::cout << '\n';
 	}
-	
-	if (user_input == "y" || user_input == "Y")
+	std::cout << "Player 1, please enter your name: ";
+	const std::string p1 = read_token();
+	std::string p2;
+	switch (my_to_lower(user_input.at(0)))
 	{
-		name1 = "Computer";
-		scores_.register_player((name1));
-	} else
-	{
-		is_computer_playing = false;
-		std::cout << "Enter player name: ";
-		name1 = read_token();
-		while (!scores_.register_player(name1))
+	case 'y':
+		p2 = COMPUTER;
+		break;
+	case 'n':
+		std::cout << "Player 1, please enter your name: ";
+		p2 = read_token();
+		while (p2 == p1)
 		{
 			std::cout << "Name in use. please select new name: ";
-			name1 = read_token();
-			
+			p2 = read_token();
 		}
-		std::cout << "\n\tWelcome " << name1 << "!\n";
+		break;
+	default:
+		p2 = "Player 2";
+		break;
 	}
-	std::cout << "Enter player name: ";
-	name2 = read_token();
-	while (!scores_.register_player(name2))
-	{
-		std::cout << "Name in use. please select new name: ";
-		name2 = read_token();
-	}
-	std::cout << "\n\tWelcome " << name2 << "!\n";
-
-	players_.emplace_back(std::make_unique<Player>(name1, is_computer_playing));
-	players_.emplace_back(std::make_unique<Player>(name2));
+	return std::array{p1, p2};
 }
 
+/**
+* Adds new players to the game loop and scoreboard.
+*/
+void Game::register_players()
+{
+	bool is_computer_playing = false;
+	std::array<std::string, 2> players = get_player_names();
+
+	for (auto& player : players)
+	{
+		scores_.register_player(player);
+		is_computer_playing = player == COMPUTER;
+		players_.push_back(std::make_unique<Player>(player, is_computer_playing));
+	}
+}
+
+/**
+* Plays a single round of Flux game and prepares 'table' for next round.
+* @param round_no - round number.
+* @param p1 - player 1.
+* @param p2 - player 2.
+* @throw std::logic_error
+*/
 void Game::play_round(const int round_no, Player& p1, Player& p2)
 {
-
 	auto card1 = select_card(p1, round_no);
 	auto card2 = select_card(p2, round_no);
 	card1->flip();
@@ -74,7 +106,6 @@ void Game::play_round(const int round_no, Player& p1, Player& p2)
 	std::cout << '\t' << p2.get_name() << ": " << *card2 << '\n';
 	try
 	{
-
 		if (const Player* winner = resolve_round(*card1, *card2, p1, p2, round_no))
 		{
 			std::cout << winner->get_name() << " wins round " << round_no << '\n';
@@ -84,7 +115,7 @@ void Game::play_round(const int round_no, Player& p1, Player& p2)
 		{
 			scores_.add_point(p1.get_name());
 			scores_.add_point(p2.get_name());
-			std::cout << "Draw\n";
+			std::cout << "Draw! both scores are equal\n";
 		}
 		scores_.display_board();
 
@@ -94,12 +125,19 @@ void Game::play_round(const int round_no, Player& p1, Player& p2)
 		fluxDeck_.collect(std::move(card2));
 		fluxDeck_.deal(p1);
 		fluxDeck_.deal(p2);
-	} catch (std::logic_error&)
+	}
+	catch (std::logic_error&)
 	{
 		throw;
 	}
 }
 
+/**
+* Selects Card with the highest value and winning charge for even and odd rounds.
+* @param player - reference to Player instance.
+* @param round_no - round number.
+* @return unique pointer to selected Card
+*/
 std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
 {
 	constexpr int low = static_cast<int>(Flux_value::A);
@@ -113,10 +151,10 @@ std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
 	{
 		const int score = static_cast<int>(player.at(i).getValue()) + change;
 		//avoid the lowest on odd / the highest on even rounds,
-		//if cards value is better than previous card's value - swap.
+		//if cards value is better than previous card's value - swap card index.
 		if (
 			const int charge = static_cast<int>(player.at(i).getCharge());
-			score >= low && score <= high && 
+			score >= low && score <= high &&
 			(score > best_score || (score == best_score && charge == best_charge)))
 		{
 			best_score = score;
@@ -126,16 +164,14 @@ std::unique_ptr<Card> Game::computer_move(Player& player, const int round_no)
 	return player.takeCard(best_index);
 }
 
-std::unique_ptr<Card> Game::select_card(Player& player, const int round_no, std::istream& in)
+/**
+ * Reads user input and returns card from player's hand.
+ * @param player - reference to Player instance.
+ * @param in - Input stream.
+ * @return smart pointer to the Card instance.
+ */
+std::unique_ptr<Card> Game::read_card_no(Player& player, std::istream& in)
 {
-	if (player.is_pc())
-	{
-		return computer_move(player, round_no);
-	}
-	player.flipCards();
-	std::cout << player.get_name() << "\n" << player;
-	player.flipCards();
-
 	int move = 0;
 	while (true)
 	{
@@ -148,11 +184,30 @@ std::unique_ptr<Card> Game::select_card(Player& player, const int round_no, std:
 		if (in.eof())
 		{
 			throw std::runtime_error("Input ended unexpectedly.\n");
-			
 		}
 		in.clear();
 		in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
+}
+
+/**
+ * Handle computer and human moves, returning a card from player's hand
+ * @param player - reference to Player instance.
+ * @param round_no - round number.
+ * @param in - Input stream.
+ * @return smart pointer to the Card instance.
+ */
+std::unique_ptr<Card> Game::select_card(Player& player, const int round_no, std::istream& in)
+{
+	if (player.is_pc())
+	{
+		return computer_move(player, round_no);
+	}
+	player.flipCards();
+	std::cout << player.get_name() << "\n" << player;
+	player.flipCards();
+
+	return read_card_no(player, in);
 }
 
 /**
@@ -164,10 +219,10 @@ std::unique_ptr<Card> Game::select_card(Player& player, const int round_no, std:
  * @param card2 - Card constant reference
  * @return int - distance between items.
  */
-int Game::get_distance(const Card& card1, const Card& card2)
+int Game::suit_bonus(const Card& card1, const Card& card2)
 {
-	static constexpr int result[] = {0,1,2,-2,-1}; // one array through compile time.
-	const int distance = (static_cast<int>(card2.getSuit()) - static_cast<int>(card1.getSuit()) + 5) % 5;	
+	static constexpr int result[] = {0, 1, 2, -2, -1}; // one array through compile time.
+	const int distance = (static_cast<int>(card2.getSuit()) - static_cast<int>(card1.getSuit()) + 5) % 5;
 	return result[distance];
 }
 
@@ -186,13 +241,12 @@ Player* Game::resolve_round(const Card& card1, const Card& card2, Player& p1, Pl
 	if (out1 && out2) return nullptr;
 	if (out1) return &p2;
 	if (out2) return &p1;
-	
+
 	std::cout << p1.get_name() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
 		<< p2.get_name() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
 	std::cout << "Values of both cards changed by (" << change << ")\n\n\tStage 2 - Suits comparison\n";
 	//Stage 2
-	int bonus = get_distance(card1, card2);
-	if (bonus > 0)
+	if (int bonus = suit_bonus(card1, card2); bonus > 0)
 	{
 		p1_score += bonus;
 		std::cout << p1.get_name() << " gains advantage by " << bonus << "!\n";
@@ -208,51 +262,49 @@ Player* Game::resolve_round(const Card& card1, const Card& card2, Player& p1, Pl
 	}
 
 	std::cout << p1.get_name() << " card value: " << static_cast<char>('A' + p1_score - low) << '\n'
-			  << p2.get_name() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
+		<< p2.get_name() << " card value: " << static_cast<char>('A' + p2_score - low) << '\n';
 	std::cout << "\n\n\tStage 3 - Let's compare values again!\n";
+	//Stage3
 	if (p1_score == p2_score)
 	{
-		const int chrg_card_1 = static_cast<int>(card1.getCharge());
-		const int chrg_card_2 = static_cast<int>(card2.getCharge());
-		std::cout << "Both values are equal! Let's compare charges...\n";
+		const int charge_1 = static_cast<int>(card1.getCharge());
+		const int charge_2 = static_cast<int>(card2.getCharge());
 
-		if (chrg_card_1 == chrg_card_2)
+		if (charge_1 == charge_2)
 		{
-			std::cout << "\n\tDRAW! Both have cards have equal charge.\n";
 			return nullptr;
 		}
-		if (change < 0)
+		if (change < 0) // Odd rounds
 		{
-			if (chrg_card_1 < chrg_card_2)
+			if (charge_1 < charge_2) //Player 1 wins
 			{
-				std::cout << "\n\t" << p1.get_name() << " wins!";
 				return &p1;
 			}
-			std::cout << "\n\t" << p2.get_name() << " wins!";
-			return &p2;
+			return &p2; //Player 2 wins
 		}
-		if (chrg_card_1 > chrg_card_2)
+		if (charge_1 > charge_2) // Even rounds
 		{
-			std::cout << "\n\t" << p1.get_name() << " wins!";
 			return &p1;
 		}
-		std::cout << "\n\t" << p2.get_name() << " wins!";
 		return &p2;
 	}
 	return p1_score > p2_score ? &p1 : &p2;
 }
 
+/**
+ * Runs game of Flux until either players reach winning score or maximum.
+ */
 void Game::play()
 {
 	Player& player1 = *players_.at(0);
 	Player& player2 = *players_.at(1);
-	for (int i=0; i<5; i++)
+	for (int i = 0; i < 5; i++)
 	{
 		fluxDeck_.deal(player1);
 		fluxDeck_.deal(player2);
 	}
 	int round_count = 1;
-	//TODO: add early escape from a game.  
+
 	while (round_count <= 15)
 	{
 		std::cout << "\n\tRound no." << round_count << "\n\n";
@@ -270,5 +322,4 @@ void Game::play()
 		}
 	}
 	std::cout << "That was last round. Thank you for a game!\n";
-
 }

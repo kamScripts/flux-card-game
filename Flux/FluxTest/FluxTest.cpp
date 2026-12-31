@@ -57,8 +57,6 @@ namespace FluxTest
 			const int s = static_cast<int>(deck->cards.size());
 			Assert::AreEqual(50, s, L"Size should equal 50");
 		}
-
-
 		TEST_METHOD(New_Deck_contains_unique_cards)
 		{
 			const auto unique_cards = distinct_cards(*deck);
@@ -196,13 +194,18 @@ namespace FluxTest
 			TEST_METHOD(hasWon_correctly_reports_winner)
 			{
 				ScoreBoard scores = makeScoreboard(1);
-				scores.register_player(player1->get_name());
-				scores.register_player(player2->get_name());
-
-				Assert::AreEqual(0, scores.board_.at(player1->get_name()));
+				scores.register_player(player1->get_name());		
+				scores.add_point(player1->get_name());
+				Assert::IsTrue(scores.has_won(player1->get_name()));
 			}
-		
-		
+			TEST_METHOD(scoreboard_throws_logic_error_after_exceed_winning_score)
+			{
+				ScoreBoard scores = makeScoreboard(1);
+				scores.register_player(player1->get_name());
+				scores.add_point(player1->get_name());
+				
+				Assert::ExpectException<std::logic_error>([&] { scores.add_point(player1->get_name()); });
+			}		
 	};
 	TEST_CLASS(ComputerMovesTest)
 	{
@@ -237,5 +240,4 @@ namespace FluxTest
 			Assert::IsTrue(choice->getCharge() == Flux_charge::POSITIVE);
 		}
 	};
-	
 }

@@ -1,0 +1,783 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<results>
+  <modules>
+    <module id="E5BFF06D34760B45905EED9821433A6302000000" name="FluxTest.dll" path="FluxTest.dll" block_coverage="92.55" line_coverage="89.16" blocks_covered="820" blocks_not_covered="66" lines_covered="288" lines_partially_covered="11" lines_not_covered="24">
+      <functions>
+        <function id="38928" name="&lt;lambda_d7f977be8b32a04dc4f1839e3b6d7b07&gt;" namespace="FluxTest" type_name="ScoreboardTest::scores_register_users::__l2::&lt;lambda_d7f977be8b32a04dc4f1839e3b6d7b07&gt;" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="194" end_line="194" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="44912" name="Card" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="2" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="24" end_line="24" start_column="0" end_column="0" covered="yes" />
+            <range source_id="1" start_line="29" end_line="29" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="45536" name="Hand" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="7" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="2" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="51840" name="~Hand" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="2" start_line="17" end_line="17" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="53408" name="operator()" namespace="FluxTest" type_name="ScoreboardTest::scores_register_users::__l2::&lt;lambda_d7f977be8b32a04dc4f1839e3b6d7b07&gt;" block_coverage="66.67" line_coverage="0.00" blocks_covered="4" blocks_not_covered="2" lines_covered="0" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="194" end_line="194" start_column="0" end_column="0" covered="partial" />
+          </ranges>
+        </function>
+        <function id="56816" name="New_Deck_contains_unique_cards" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="17" blocks_not_covered="0" lines_covered="5" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="63" end_line="63" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="64" end_line="64" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="65" end_line="65" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="66" end_line="66" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="67" end_line="67" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57120" name="New_Deck_has_50_cards" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="9" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="56" end_line="56" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="57" end_line="57" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="58" end_line="58" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="59" end_line="59" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57312" name="SetUp" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="6" blocks_not_covered="0" lines_covered="3" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="215" end_line="215" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="216" end_line="216" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="218" end_line="218" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57440" name="SetUp" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="9" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="46" end_line="46" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="47" end_line="47" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="48" end_line="48" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="49" end_line="49" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57600" name="SetUp" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="9" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="110" end_line="110" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="111" end_line="111" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="112" end_line="112" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="115" end_line="115" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57776" name="SetUp" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="9" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="179" end_line="179" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="180" end_line="180" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="181" end_line="181" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="182" end_line="182" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="57952" name="Teardown" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="3" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="220" end_line="220" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="221" end_line="221" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="222" end_line="222" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58016" name="Teardown" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="5" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="51" end_line="51" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="52" end_line="52" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="53" end_line="53" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="54" end_line="54" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58112" name="Teardown" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="5" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="117" end_line="117" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="118" end_line="118" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="119" end_line="119" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="120" end_line="120" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58208" name="Teardown" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="5" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="184" end_line="184" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="185" end_line="185" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="186" end_line="186" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="187" end_line="187" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58304" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_CLEANTUP_METHOD" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="219" end_line="219" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58368" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_CLEANTUP_METHOD" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="50" end_line="50" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58432" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_CLEANTUP_METHOD" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="116" end_line="116" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58496" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_CLEANTUP_METHOD" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="183" end_line="183" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58560" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_INITIALIZE_METHOD" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="214" end_line="214" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58624" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_INITIALIZE_METHOD" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="45" end_line="45" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58688" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_INITIALIZE_METHOD" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="109" end_line="109" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="58752" name="YOU_CAN_ONLY_DESIGNATE_ONE_CLASS_METHOD_TO_BE_A_TEST_METHOD_INITIALIZE_METHOD" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="178" end_line="178" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="80160" name="add" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="7" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="2" start_line="22" end_line="22" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="81552" name="collect_played_cards_and_refill_deck" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="25" blocks_not_covered="0" lines_covered="8" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="81" end_line="81" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="82" end_line="82" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="83" end_line="83" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="84" end_line="84" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="85" end_line="85" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="86" end_line="86" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="87" end_line="87" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="88" end_line="88" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="82256" name="computer_avoids_stage_1_elimination" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="97.06" line_coverage="83.33" blocks_covered="33" blocks_not_covered="1" lines_covered="5" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="224" end_line="224" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="225" end_line="225" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="226" end_line="226" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="227" end_line="227" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="228" end_line="228" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="230" end_line="230" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="82880" name="computer_prefers_positive_on_even_round" namespace="FluxTest" type_name="ComputerMovesTest" block_coverage="97.06" line_coverage="83.33" blocks_covered="33" blocks_not_covered="1" lines_covered="5" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="233" end_line="233" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="234" end_line="234" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="235" end_line="235" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="236" end_line="236" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="237" end_line="237" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="238" end_line="238" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="84976" name="deals_moves_one_card" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="12" blocks_not_covered="0" lines_covered="5" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="75" end_line="75" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="76" end_line="76" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="77" end_line="77" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="78" end_line="78" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="79" end_line="79" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="85232" name="distinct_cards" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="27" blocks_not_covered="0" lines_covered="7" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="22" end_line="22" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="23" end_line="23" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="24" end_line="24" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="26" end_line="26" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="31" end_line="31" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="32" end_line="32" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="33" end_line="33" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="86144" name="even_round_E_card_eliminated" namespace="FluxTest" type_name="GameTest" block_coverage="90.91" line_coverage="75.00" blocks_covered="10" blocks_not_covered="1" lines_covered="3" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="132" end_line="132" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="133" end_line="133" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="138" end_line="138" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="139" end_line="139" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="86384" name="even_round_Tied_score_Positive_charge_wins" namespace="FluxTest" type_name="GameTest" block_coverage="90.91" line_coverage="75.00" blocks_covered="10" blocks_not_covered="1" lines_covered="3" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="141" end_line="141" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="142" end_line="142" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="147" end_line="147" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="148" end_line="148" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="86752" name="getCharge" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="35" end_line="35" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="86816" name="getSuit" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="31" end_line="31" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="86880" name="getValue" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="33" end_line="33" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="87280" name="get_name" type_name="Player" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="3" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="87344" name="hasWon_correctly_reports_winner" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="21" blocks_not_covered="0" lines_covered="6" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="197" end_line="197" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="198" end_line="198" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="199" end_line="199" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="200" end_line="200" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="202" end_line="202" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="203" end_line="203" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="87872" name="makeCard" namespace="FluxTest" type_name="" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="3" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="13" end_line="13" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="14" end_line="14" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="87984" name="makeScoreboard" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="5" blocks_not_covered="0" lines_covered="3" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="174" end_line="174" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="175" end_line="175" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="176" end_line="176" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="90064" name="odd_round_A_cards_eliminated" namespace="FluxTest" type_name="GameTest" block_coverage="90.91" line_coverage="75.00" blocks_covered="10" blocks_not_covered="1" lines_covered="3" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="122" end_line="122" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="123" end_line="123" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="128" end_line="128" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="129" end_line="129" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="92912" name="register_player" type_name="ScoreBoard" block_coverage="100.00" line_coverage="100.00" blocks_covered="9" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="4" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="94000" name="resolve_round" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="6" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="99" end_line="99" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="100" end_line="100" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="107" end_line="107" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="108" end_line="108" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="94160" name="scores_register_users" namespace="FluxTest" type_name="ScoreboardTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="20" blocks_not_covered="0" lines_covered="6" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="189" end_line="189" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="190" end_line="190" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="191" end_line="191" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="193" end_line="193" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="194" end_line="194" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="195" end_line="195" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="97920" name="select_card_invalid_choice_then_valid" namespace="FluxTest" type_name="GameTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="35" blocks_not_covered="0" lines_covered="7" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="159" end_line="159" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="160" end_line="160" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="161" end_line="161" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="162" end_line="162" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="164" end_line="164" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="165" end_line="165" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="166" end_line="166" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="98544" name="shuffle_deck_guarantee_reordered_vector" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="21" blocks_not_covered="0" lines_covered="5" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="69" end_line="69" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="70" end_line="70" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="71" end_line="71" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="72" end_line="72" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="73" end_line="73" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="99136" name="size" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="2" start_line="38" end_line="38" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="99200" name="snapshot" namespace="FluxTest" type_name="DeckTest" block_coverage="100.00" line_coverage="100.00" blocks_covered="23" blocks_not_covered="0" lines_covered="8" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="35" end_line="35" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="36" end_line="36" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="37" end_line="37" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="38" end_line="38" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="40" end_line="40" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="41" end_line="41" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="42" end_line="42" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="43" end_line="43" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="99920" name="suit_gives_decive_win" namespace="FluxTest" type_name="GameTest" block_coverage="90.91" line_coverage="75.00" blocks_covered="10" blocks_not_covered="1" lines_covered="3" lines_partially_covered="1" lines_not_covered="0">
+          <ranges>
+            <range source_id="0" start_line="150" end_line="150" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="151" end_line="151" start_column="0" end_column="0" covered="yes" />
+            <range source_id="0" start_line="156" end_line="156" start_column="0" end_column="0" covered="partial" />
+            <range source_id="0" start_line="157" end_line="157" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="104384" name="operator&lt;&lt;" type_name="" block_coverage="94.12" line_coverage="83.33" blocks_covered="32" blocks_not_covered="2" lines_covered="10" lines_partially_covered="0" lines_not_covered="2">
+          <ranges>
+            <range source_id="5" start_line="23" end_line="23" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="24" end_line="24" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="26" end_line="26" start_column="0" end_column="0" covered="no" />
+            <range source_id="5" start_line="27" end_line="27" start_column="0" end_column="0" covered="no" />
+            <range source_id="5" start_line="30" end_line="30" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="31" end_line="31" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="32" end_line="32" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="34" end_line="34" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="35" end_line="35" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="36" end_line="36" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="37" end_line="37" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="38" end_line="38" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="108192" name="flip" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="6" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="42" end_line="42" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="108288" name="flipCards" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="27" blocks_not_covered="0" lines_covered="6" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="5" start_line="13" end_line="13" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="14" end_line="14" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="17" end_line="17" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="18" end_line="18" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="19" end_line="19" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="108864" name="takeCard" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="17" blocks_not_covered="0" lines_covered="5" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="5" start_line="6" end_line="6" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="7" end_line="7" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="8" end_line="8" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="9" end_line="9" start_column="0" end_column="0" covered="yes" />
+            <range source_id="5" start_line="10" end_line="10" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="112032" name="Deck" type_name="Deck" block_coverage="100.00" line_coverage="100.00" blocks_covered="12" blocks_not_covered="0" lines_covered="6" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="6" start_line="7" end_line="7" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="8" end_line="8" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="9" end_line="9" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="10" end_line="10" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="11" end_line="11" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="12" end_line="12" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="116112" name="collect" type_name="Deck" block_coverage="100.00" line_coverage="100.00" blocks_covered="8" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="6" start_line="84" end_line="84" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="85" end_line="85" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="87" end_line="87" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="89" end_line="89" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="116240" name="createDeck" type_name="Deck" block_coverage="100.00" line_coverage="100.00" blocks_covered="24" blocks_not_covered="0" lines_covered="13" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="6" start_line="15" end_line="15" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="16" end_line="16" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="18" end_line="18" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="20" end_line="20" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="22" end_line="22" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="24" end_line="24" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="25" end_line="25" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="26" end_line="26" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="27" end_line="27" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="28" end_line="28" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="29" end_line="29" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="30" end_line="30" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="31" end_line="31" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="116592" name="deal" type_name="Deck" block_coverage="81.82" line_coverage="71.43" blocks_covered="9" blocks_not_covered="2" lines_covered="5" lines_partially_covered="0" lines_not_covered="2">
+          <ranges>
+            <range source_id="6" start_line="41" end_line="41" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="42" end_line="42" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="44" end_line="44" start_column="0" end_column="0" covered="no" />
+            <range source_id="6" start_line="45" end_line="45" start_column="0" end_column="0" covered="no" />
+            <range source_id="6" start_line="47" end_line="47" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="48" end_line="48" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="50" end_line="50" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="117040" name="refill" type_name="Deck" block_coverage="93.33" line_coverage="88.89" blocks_covered="14" blocks_not_covered="1" lines_covered="8" lines_partially_covered="0" lines_not_covered="1">
+          <ranges>
+            <range source_id="6" start_line="68" end_line="68" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="69" end_line="69" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="71" end_line="71" start_column="0" end_column="0" covered="no" />
+            <range source_id="6" start_line="74" end_line="74" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="76" end_line="76" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="77" end_line="77" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="78" end_line="78" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="79" end_line="79" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="81" end_line="81" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="117456" name="shuffleCards" type_name="Deck" block_coverage="100.00" line_coverage="100.00" blocks_covered="11" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="6" start_line="34" end_line="34" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="36" end_line="36" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="37" end_line="37" start_column="0" end_column="0" covered="yes" />
+            <range source_id="6" start_line="38" end_line="38" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="117792" name="Player" type_name="Player" block_coverage="100.00" line_coverage="100.00" blocks_covered="7" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="7" start_line="4" end_line="4" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="121312" name="ScoreBoard" type_name="ScoreBoard" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="8" start_line="5" end_line="5" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="123760" name="at" type_name="Hand" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="2" start_line="40" end_line="40" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="123856" name="computer_move" type_name="Game" block_coverage="92.31" line_coverage="87.50" blocks_covered="24" blocks_not_covered="2" lines_covered="14" lines_partially_covered="2" lines_not_covered="0">
+          <ranges>
+            <range source_id="9" start_line="104" end_line="104" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="105" end_line="105" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="106" end_line="106" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="108" end_line="108" start_column="0" end_column="0" covered="partial" />
+            <range source_id="9" start_line="109" end_line="109" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="110" end_line="110" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="111" end_line="111" start_column="0" end_column="0" covered="partial" />
+            <range source_id="9" start_line="112" end_line="112" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="114" end_line="114" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="118" end_line="118" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="119" end_line="119" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="122" end_line="122" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="123" end_line="123" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="125" end_line="125" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="126" end_line="126" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="127" end_line="127" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="124320" name="get_distance" type_name="Game" block_coverage="100.00" line_coverage="100.00" blocks_covered="6" blocks_not_covered="0" lines_covered="4" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="9" start_line="168" end_line="168" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="170" end_line="170" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="171" end_line="171" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="172" end_line="172" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="124448" name="is_pc" type_name="Player" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="3" start_line="17" end_line="17" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="124560" name="resolve_round" type_name="Game" block_coverage="77.32" line_coverage="73.33" blocks_covered="75" blocks_not_covered="22" lines_covered="33" lines_partially_covered="2" lines_not_covered="10">
+          <ranges>
+            <range source_id="9" start_line="175" end_line="175" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="176" end_line="176" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="177" end_line="177" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="179" end_line="179" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="180" end_line="180" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="181" end_line="181" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="183" end_line="183" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="184" end_line="184" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="186" end_line="186" start_column="0" end_column="0" covered="partial" />
+            <range source_id="9" start_line="187" end_line="187" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="188" end_line="188" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="190" end_line="190" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="192" end_line="192" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="194" end_line="194" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="195" end_line="195" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="197" end_line="197" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="198" end_line="198" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="199" end_line="199" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="200" end_line="200" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="202" end_line="202" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="203" end_line="203" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="204" end_line="204" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="207" end_line="207" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="210" end_line="210" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="212" end_line="212" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="213" end_line="213" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="215" end_line="215" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="216" end_line="216" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="217" end_line="217" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="219" end_line="219" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="221" end_line="221" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="222" end_line="222" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="224" end_line="224" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="226" end_line="226" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="228" end_line="228" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="229" end_line="229" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="231" end_line="231" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="232" end_line="232" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="234" end_line="234" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="236" end_line="236" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="237" end_line="237" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="239" end_line="239" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="240" end_line="240" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="242" end_line="242" start_column="0" end_column="0" covered="partial" />
+            <range source_id="9" start_line="243" end_line="243" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="126240" name="select_card" type_name="Game" block_coverage="87.80" line_coverage="88.24" blocks_covered="36" blocks_not_covered="5" lines_covered="15" lines_partially_covered="0" lines_not_covered="2">
+          <ranges>
+            <range source_id="9" start_line="130" end_line="130" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="131" end_line="131" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="133" end_line="133" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="135" end_line="135" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="136" end_line="136" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="137" end_line="137" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="139" end_line="139" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="140" end_line="140" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="142" end_line="142" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="144" end_line="144" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="146" end_line="146" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="148" end_line="148" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="150" end_line="150" start_column="0" end_column="0" covered="no" />
+            <range source_id="9" start_line="153" end_line="153" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="154" end_line="154" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="155" end_line="155" start_column="0" end_column="0" covered="yes" />
+            <range source_id="9" start_line="156" end_line="156" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="127024" name="operator&lt;&lt;" type_name="" block_coverage="66.04" line_coverage="75.00" blocks_covered="35" blocks_not_covered="18" lines_covered="9" lines_partially_covered="0" lines_not_covered="3">
+          <ranges>
+            <range source_id="10" start_line="8" end_line="8" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="9" end_line="9" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="11" end_line="11" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="12" end_line="12" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="13" end_line="13" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="14" end_line="14" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="16" end_line="16" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="19" end_line="19" start_column="0" end_column="0" covered="no" />
+            <range source_id="10" start_line="20" end_line="20" start_column="0" end_column="0" covered="no" />
+            <range source_id="10" start_line="21" end_line="21" start_column="0" end_column="0" covered="no" />
+            <range source_id="10" start_line="25" end_line="25" start_column="0" end_column="0" covered="yes" />
+            <range source_id="10" start_line="26" end_line="26" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="127952" name="getIsFaceUp" type_name="Card" block_coverage="100.00" line_coverage="100.00" blocks_covered="3" blocks_not_covered="0" lines_covered="1" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="1" start_line="37" end_line="37" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="140368" name="catch$0" namespace="`Microsoft::VisualStudio::CppUnitTestFramework::Assert::ExpectException&lt;std::out_of_range,&lt;lambda_d7f977be8b32a04dc4f1839e3b6d7b07&gt; &gt;'::`1'" type_name="" block_coverage="100.00" line_coverage="100.00" blocks_covered="4" blocks_not_covered="0" lines_covered="3" lines_partially_covered="0" lines_not_covered="0">
+          <ranges>
+            <range source_id="11" start_line="423" end_line="423" start_column="0" end_column="0" covered="yes" />
+            <range source_id="11" start_line="424" end_line="424" start_column="0" end_column="0" covered="yes" />
+            <range source_id="11" start_line="425" end_line="425" start_column="0" end_column="0" covered="yes" />
+          </ranges>
+        </function>
+        <function id="140416" name="catch$1" namespace="`Microsoft::VisualStudio::CppUnitTestFramework::Assert::ExpectException&lt;std::out_of_range,&lt;lambda_d7f977be8b32a04dc4f1839e3b6d7b07&gt; &gt;'::`1'" type_name="" block_coverage="0.00" line_coverage="0.00" blocks_covered="0" blocks_not_covered="6" lines_covered="0" lines_partially_covered="0" lines_not_covered="4">
+          <ranges>
+            <range source_id="11" start_line="427" end_line="427" start_column="0" end_column="0" covered="no" />
+            <range source_id="11" start_line="428" end_line="428" start_column="0" end_column="0" covered="no" />
+            <range source_id="11" start_line="429" end_line="429" start_column="0" end_column="0" covered="no" />
+            <range source_id="11" start_line="430" end_line="430" start_column="0" end_column="0" covered="no" />
+          </ranges>
+        </function>
+      </functions>
+      <source_files>
+        <source_file id="0" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxTest\FluxTest.cpp" checksum_type="SHA256" checksum="63C9C8EF705B55B05A8712C4E81573256F6067B4F1B88B88E99846E91C6A756A" />
+        <source_file id="1" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Card.h" checksum_type="SHA256" checksum="5E268B16D86E3630E615D05533441C55705C488B1E2F998004656B1069DA0DB5" />
+        <source_file id="2" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Hand.h" checksum_type="SHA256" checksum="8D0B69F39D0AB90A0C973773E3E19AC645D7CB3A682B795118204B13099D1BA7" />
+        <source_file id="3" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Player.h" checksum_type="SHA256" checksum="9CF7E6EFE3085F20DAE4E6E1717E89A9AA37631E5A52318B49031D1FC01C7B72" />
+        <source_file id="4" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\ScoreBoard.h" checksum_type="SHA256" checksum="669E36ABB3B1F0121007F3A9D96C9CC6F74F8FF89D9DADA776154194AFB26783" />
+        <source_file id="5" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Hand.cpp" checksum_type="SHA256" checksum="2DCDA33B46B12CBCAC57732D7CA13BA6FD4C84E18C588812ADFAC597A956B1C3" />
+        <source_file id="6" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Deck.cpp" checksum_type="SHA256" checksum="67E94460A716F814A83F409C5AC2A3CE047FF284CC12E00DD09F2ACAACE6AAE2" />
+        <source_file id="7" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Player.cpp" checksum_type="SHA256" checksum="AECAD134D53DE681D1EA7D10795ADEB6BB18F94CBCF116A40DD4614887754495" />
+        <source_file id="8" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\ScoreBoard.cpp" checksum_type="SHA256" checksum="F5A2AD14FF20BF7BFCFA1BFD4F406B84785095D5859C11058C70D58342515AEE" />
+        <source_file id="9" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Game.cpp" checksum_type="SHA256" checksum="ED55211569FE2A9183E991E833C8D650FDD2DDE997145C80E76FBFC50516778F" />
+        <source_file id="10" path="C:\Users\Kamil\Documents\flux\flux-card-game\Flux\FluxLib\Card.cpp" checksum_type="SHA256" checksum="34324CC65E3EFD345BBA97D07C7933236F718D8A17B0D7BE58B2896237D71B10" />
+        <source_file id="11" path="C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\UnitTest\include\CppUnitTestAssert.h" checksum_type="SHA256" checksum="169A4A29C277595A2DF3744DC079C06DC13F5352EBA36476F6EBDF8DE2821D62" />
+      </source_files>
+      <skipped_functions>
+        <skipped_function id="52736" name="operator new" type_name="" reason="source_excluded" />
+        <skipped_function id="53280" name="operator()" type_name="basic_string&lt;wchar_t,std::char_traits&lt;wchar_t&gt;,std::allocator&lt;wchar_t&gt; &gt;::_Assign::__l2::&lt;lambda_6e3880bca2b8e0c62c9a8fa786276c48&gt;" reason="source_excluded" />
+        <skipped_function id="76112" name="__GetTestMethodInfo_New_Deck_contains_unique_cards" type_name="DeckTest" reason="name_excluded" />
+        <skipped_function id="76192" name="__GetTestMethodInfo_New_Deck_has_50_cards" type_name="DeckTest" reason="name_excluded" />
+        <skipped_function id="76272" name="__GetTestMethodInfo_collect_played_cards_and_refill_deck" type_name="DeckTest" reason="name_excluded" />
+        <skipped_function id="76352" name="__GetTestMethodInfo_computer_avoids_stage_1_elimination" type_name="ComputerMovesTest" reason="name_excluded" />
+        <skipped_function id="76432" name="__GetTestMethodInfo_computer_prefers_positive_on_even_round" type_name="ComputerMovesTest" reason="name_excluded" />
+        <skipped_function id="76512" name="__GetTestMethodInfo_deals_moves_one_card" type_name="DeckTest" reason="name_excluded" />
+        <skipped_function id="76592" name="__GetTestMethodInfo_even_round_E_card_eliminated" type_name="GameTest" reason="name_excluded" />
+        <skipped_function id="76672" name="__GetTestMethodInfo_even_round_Tied_score_Positive_charge_wins" type_name="GameTest" reason="name_excluded" />
+        <skipped_function id="76752" name="__GetTestMethodInfo_hasWon_correctly_reports_winner" type_name="ScoreboardTest" reason="name_excluded" />
+        <skipped_function id="76832" name="__GetTestMethodInfo_odd_round_A_cards_eliminated" type_name="GameTest" reason="name_excluded" />
+        <skipped_function id="76912" name="__GetTestMethodInfo_scores_register_users" type_name="ScoreboardTest" reason="name_excluded" />
+        <skipped_function id="76992" name="__GetTestMethodInfo_select_card_invalid_choice_then_valid" type_name="GameTest" reason="name_excluded" />
+        <skipped_function id="77072" name="__GetTestMethodInfo_shuffle_deck_guarantee_reordered_vector" type_name="DeckTest" reason="name_excluded" />
+        <skipped_function id="77152" name="__GetTestMethodInfo_suit_gives_decive_win" type_name="GameTest" reason="name_excluded" />
+        <skipped_function id="128672" name="operator delete" type_name="" reason="source_excluded" />
+        <skipped_function id="128704" name="_RTC_CheckStackVars" type_name="" reason="source_excluded" />
+        <skipped_function id="128816" name="__CheckForDebuggerJustMyCode" type_name="" reason="source_excluded" />
+        <skipped_function id="128880" name="__DecodeWodOpcode&lt;`anonymous namespace'::_GsFailureOnError&gt;" type_name="" reason="source_excluded" />
+        <skipped_function id="129056" name="__GetV3FrameOffset&lt;`anonymous namespace'::_GsFailureOnError&gt;" type_name="" reason="source_excluded" />
+        <skipped_function id="129568" name="__GetWodSize&lt;`anonymous namespace'::_GsFailureOnError&gt;" type_name="" reason="source_excluded" />
+        <skipped_function id="129744" name="_HandleError" type_name="_GsFailureOnError" reason="source_excluded" />
+        <skipped_function id="129760" name="__GSGetFrameOffset" type_name="" reason="source_excluded" />
+        <skipped_function id="129824" name="__GSGetV3FrameOffset" type_name="" reason="source_excluded" />
+        <skipped_function id="129856" name="__GSHandlerCheck" type_name="" reason="source_excluded" />
+        <skipped_function id="129920" name="__GSHandlerCheckCommon" type_name="" reason="source_excluded" />
+        <skipped_function id="130192" name="__GSHandlerCheck_EH4" type_name="" reason="source_excluded" />
+        <skipped_function id="130512" name="~type_info" type_name="type_info" reason="source_excluded" />
+        <skipped_function id="130608" name="dllmain_crt_dispatch" type_name="" reason="source_excluded" />
+        <skipped_function id="130752" name="dllmain_crt_process_attach" type_name="" reason="source_excluded" />
+        <skipped_function id="131072" name="dllmain_crt_process_detach" type_name="" reason="source_excluded" />
+        <skipped_function id="131232" name="dllmain_dispatch" type_name="" reason="source_excluded" />
+        <skipped_function id="131552" name="dllmain_raw" type_name="" reason="source_excluded" />
+        <skipped_function id="131648" name="_DllMainCRTStartup" type_name="" reason="source_excluded" />
+        <skipped_function id="131744" name="__isa_available_init" type_name="" reason="source_excluded" />
+        <skipped_function id="133248" name="ArrayUnwindFilter" type_name="" reason="source_excluded" />
+        <skipped_function id="133360" name="__ArrayUnwind" type_name="" reason="source_excluded" />
+        <skipped_function id="133488" name="configure_argv" type_name="__scrt_narrow_argv_policy" reason="source_excluded" />
+        <skipped_function id="133520" name="find_pe_section" type_name="" reason="source_excluded" />
+        <skipped_function id="133728" name="initialize_environment" type_name="__scrt_narrow_environment_policy" reason="source_excluded" />
+        <skipped_function id="133744" name="is_potentially_valid_image_base" type_name="" reason="source_excluded" />
+        <skipped_function id="133888" name="NtCurrentTeb" type_name="" reason="source_excluded" />
+        <skipped_function id="133904" name="__scrt_acquire_startup_lock" type_name="" reason="source_excluded" />
+        <skipped_function id="134016" name="__scrt_dllmain_after_initialize_c" type_name="" reason="source_excluded" />
+        <skipped_function id="134064" name="__scrt_dllmain_before_initialize_c" type_name="" reason="source_excluded" />
+        <skipped_function id="134096" name="__scrt_dllmain_crt_thread_attach" type_name="" reason="source_excluded" />
+        <skipped_function id="134144" name="__scrt_dllmain_crt_thread_detach" type_name="" reason="source_excluded" />
+        <skipped_function id="134176" name="__scrt_dllmain_exception_filter" type_name="" reason="source_excluded" />
+        <skipped_function id="134288" name="__scrt_dllmain_uninitialize_c" type_name="" reason="source_excluded" />
+        <skipped_function id="134336" name="__scrt_dllmain_uninitialize_critical" type_name="" reason="source_excluded" />
+        <skipped_function id="134368" name="__scrt_initialize_crt" type_name="" reason="source_excluded" />
+        <skipped_function id="134448" name="__scrt_initialize_onexit_tables" type_name="" reason="source_excluded" />
+        <skipped_function id="134720" name="__scrt_is_nonwritable_in_current_image" type_name="" reason="source_excluded" />
+        <skipped_function id="134864" name="__scrt_release_startup_lock" type_name="" reason="source_excluded" />
+        <skipped_function id="134912" name="__scrt_uninitialize_crt" type_name="" reason="source_excluded" />
+        <skipped_function id="134976" name="_onexit" type_name="" reason="source_excluded" />
+        <skipped_function id="135104" name="atexit" type_name="" reason="source_excluded" />
+        <skipped_function id="135168" name="_guard_check_icall_nop" type_name="" reason="source_excluded" />
+        <skipped_function id="135248" name="__scrt_throw_std_bad_alloc" type_name="" reason="source_excluded" />
+        <skipped_function id="135296" name="__scrt_throw_std_bad_array_new_length" type_name="" reason="source_excluded" />
+        <skipped_function id="135344" name="DebuggerProbe" type_name="" reason="source_excluded" />
+        <skipped_function id="135408" name="DebuggerRuntime" type_name="" reason="source_excluded" />
+        <skipped_function id="135488" name="_RTC_StackFailure" type_name="" reason="source_excluded" />
+        <skipped_function id="135696" name="_strlen_priv" type_name="" reason="source_excluded" />
+        <skipped_function id="135728" name="failwithmessage" type_name="" reason="source_excluded" />
+        <skipped_function id="136368" name="notify_debugger" type_name="" reason="source_excluded" />
+        <skipped_function id="136416" name="__local_stdio_printf_options" type_name="" reason="source_excluded" />
+        <skipped_function id="136432" name="_RTC_GetErrorFunc" type_name="" reason="source_excluded" />
+        <skipped_function id="136448" name="_RTC_GetErrorFuncW" type_name="" reason="source_excluded" />
+        <skipped_function id="136464" name="__report_gsfailure" type_name="" reason="source_excluded" />
+        <skipped_function id="136480" name="__get_entropy" type_name="" reason="source_excluded" />
+        <skipped_function id="136672" name="__security_init_cookie" type_name="" reason="source_excluded" />
+        <skipped_function id="136800" name="DllMain" type_name="" reason="source_excluded" />
+        <skipped_function id="136864" name="__scrt_initialize_type_info" type_name="" reason="source_excluded" />
+        <skipped_function id="136896" name="__scrt_uninitialize_type_info" type_name="" reason="source_excluded" />
+        <skipped_function id="136928" name="__local_stdio_scanf_options" type_name="" reason="source_excluded" />
+        <skipped_function id="136944" name="__scrt_initialize_default_local_stdio_options" type_name="" reason="source_excluded" />
+        <skipped_function id="137024" name="__scrt_get_dyn_tls_init_callback" type_name="" reason="source_excluded" />
+        <skipped_function id="137040" name="__scrt_fastfail" type_name="" reason="source_excluded" />
+        <skipped_function id="137056" name="_RTC_Initialize" type_name="" reason="source_excluded" />
+        <skipped_function id="137136" name="_RTC_Terminate" type_name="" reason="source_excluded" />
+        <skipped_function id="137216" name="__processor_features_init" type_name="" reason="source_excluded" />
+        <skipped_function id="137440" name="_get_startup_argv_mode" type_name="" reason="source_excluded" />
+        <skipped_function id="137456" name="__scrt_is_ucrt_dll_in_use" type_name="" reason="source_excluded" />
+        <skipped_function id="137504" name="GetPdbDll" type_name="" reason="source_excluded" />
+        <skipped_function id="137856" name="GetPdbDllFromInstallPath" type_name="" reason="source_excluded" />
+        <skipped_function id="138496" name="GetPdbDllPathFromFilePath" type_name="" reason="source_excluded" />
+        <skipped_function id="138768" name="_RTC_GetSrcLine" type_name="" reason="source_excluded" />
+        <skipped_function id="139968" name="__scrt_stub_for_acrt_initialize" type_name="" reason="source_excluded" />
+        <skipped_function id="139984" name="__scrt_stub_for_acrt_thread_attach" type_name="" reason="source_excluded" />
+        <skipped_function id="140000" name="__scrt_stub_for_acrt_thread_detach" type_name="" reason="source_excluded" />
+        <skipped_function id="140016" name="__scrt_stub_for_acrt_uninitialize" type_name="" reason="source_excluded" />
+        <skipped_function id="140032" name="__scrt_stub_for_acrt_uninitialize_critical" type_name="" reason="source_excluded" />
+        <skipped_function id="140048" name="__scrt_stub_for_is_c_termination_complete" type_name="" reason="source_excluded" />
+        <skipped_function id="143936" name="catch$1" type_name="" reason="source_excluded" />
+      </skipped_functions>
+    </module>
+  </modules>
+  <skipped_modules>
+    <skipped_module name="mono.cecil.rocks.dll" path="mono.cecil.rocks.dll" reason="path_is_excluded" />
+    <skipped_module name="system.dll" path="system.dll" reason="path_is_excluded" />
+    <skipped_module name="system.configuration.dll" path="system.configuration.dll" reason="path_is_excluded" />
+    <skipped_module name="smdiagnostics.dll" path="smdiagnostics.dll" reason="path_is_excluded" />
+    <skipped_module name="googletestadapter.common.dll" path="googletestadapter.common.dll" reason="path_is_excluded" />
+    <skipped_module name="system.xml.linq.dll" path="system.xml.linq.dll" reason="path_is_excluded" />
+    <skipped_module name="mono.cecil.pdb.dll" path="mono.cecil.pdb.dll" reason="path_is_excluded" />
+    <skipped_module name="system.reflection.metadata.dll" path="system.reflection.metadata.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.communicationutilities.dll" path="microsoft.testplatform.communicationutilities.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.qualitytools.unittestframework.dll" path="microsoft.visualstudio.qualitytools.unittestframework.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.platformabstractions.dll" path="microsoft.testplatform.platformabstractions.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.extensions.blamedatacollector.dll" path="microsoft.testplatform.extensions.blamedatacollector.dll" reason="path_is_excluded" />
+    <skipped_module name="mono.cecil.dll" path="mono.cecil.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testwindow.interfaces.dll" path="microsoft.visualstudio.testwindow.interfaces.dll" reason="path_is_excluded" />
+    <skipped_module name="system.runtime.serialization.dll" path="system.runtime.serialization.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.cppunittestframework.discoverer.dll" path="microsoft.visualstudio.testtools.cppunittestframework.discoverer.dll" reason="path_is_excluded" />
+    <skipped_module name="boosttestadapter.dll" path="boosttestadapter.dll" reason="path_is_excluded" />
+    <skipped_module name="googletestadapter.core.dll" path="googletestadapter.core.dll" reason="path_is_excluded" />
+    <skipped_module name="antlr4.runtime.dll" path="antlr4.runtime.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.extensions.trx.testlogger.dll" path="microsoft.visualstudio.testplatform.extensions.trx.testlogger.dll" reason="path_is_excluded" />
+    <skipped_module name="system.runtime.compilerservices.unsafe.dll" path="system.runtime.compilerservices.unsafe.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.extensions.testids.testlogger.dll" path="microsoft.visualstudio.testplatform.extensions.testids.testlogger.dll" reason="path_is_excluded" />
+    <skipped_module name="system.collections.immutable.dll" path="system.collections.immutable.dll" reason="path_is_excluded" />
+    <skipped_module name="antlr.dot.dll" path="antlr.dot.dll" reason="path_is_excluded" />
+    <skipped_module name="system.numerics.vectors.dll" path="system.numerics.vectors.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.coreutilities.dll" path="microsoft.testplatform.coreutilities.dll" reason="path_is_excluded" />
+    <skipped_module name="system.text.json.dll" path="system.text.json.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.extensions.vstestintegration.dll" path="microsoft.visualstudio.testplatform.extensions.vstestintegration.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.datacollection.videorecordercollector.dll" path="microsoft.visualstudio.testtools.datacollection.videorecordercollector.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.common.dll" path="microsoft.visualstudio.testplatform.common.dll" reason="path_is_excluded" />
+    <skipped_module name="googletestadapter.testadapter.dll" path="googletestadapter.testadapter.dll" reason="path_is_excluded" />
+    <skipped_module name="system.memory.dll" path="system.memory.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.diasymreader.dll" path="microsoft.diasymreader.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.workspace.externalbuildframework.testprovider.dll" path="microsoft.visualstudio.workspace.externalbuildframework.testprovider.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.testhostruntimeprovider.dll" path="microsoft.testplatform.testhostruntimeprovider.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.cppunittestframework.cppunittestextension.dll" path="microsoft.visualstudio.testtools.cppunittestframework.cppunittestextension.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.cppunittestframework.testengine.dll" path="microsoft.visualstudio.testtools.cppunittestframework.testengine.dll" reason="path_is_excluded" />
+    <skipped_module name="system.core.dll" path="system.core.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.extensions.html.testlogger.dll" path="microsoft.visualstudio.testplatform.extensions.html.testlogger.dll" reason="path_is_excluded" />
+    <skipped_module name="liblinux.dll" path="liblinux.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testplatform.objectmodel.dll" path="microsoft.visualstudio.testplatform.objectmodel.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.cppunittestframework.cominterfaces.dll" path="microsoft.visualstudio.testtools.cppunittestframework.cominterfaces.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.codecoverage.instrumentation.core.dll" path="microsoft.codecoverage.instrumentation.core.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.crossplatengine.dll" path="microsoft.testplatform.crossplatengine.dll" reason="path_is_excluded" />
+    <skipped_module name="system.runtime.interopservices.runtimeinformation.dll" path="system.runtime.interopservices.runtimeinformation.dll" reason="path_is_excluded" />
+    <skipped_module name="system.xml.dll" path="system.xml.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.workspace.externalbuildframework.impl.dll" path="microsoft.visualstudio.workspace.externalbuildframework.impl.dll" reason="path_is_excluded" />
+    <skipped_module name="system.valuetuple.dll" path="system.valuetuple.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.codecoverage.instrumentation.dll" path="microsoft.codecoverage.instrumentation.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.testtools.datacollection.mediarecorder.model.dll" path="microsoft.visualstudio.testtools.datacollection.mediarecorder.model.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.codecoverage.core.dll" path="microsoft.codecoverage.core.dll" reason="path_is_excluded" />
+    <skipped_module name="system.data.dll" path="system.data.dll" reason="path_is_excluded" />
+    <skipped_module name="netstandard.dll" path="netstandard.dll" reason="path_is_excluded" />
+    <skipped_module name="testhost.exe" path="testhost.exe" reason="path_is_excluded" />
+    <skipped_module name="mscorlib.dll" path="mscorlib.dll" reason="path_is_excluded" />
+    <skipped_module name="system.componentmodel.composition.dll" path="system.componentmodel.composition.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.tracedatacollector.dll" path="microsoft.visualstudio.tracedatacollector.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.testplatform.extensions.eventlogcollector.dll" path="microsoft.testplatform.extensions.eventlogcollector.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.architecturetools.pereader.dll" path="microsoft.visualstudio.architecturetools.pereader.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.codecoverage.interprocess.dll" path="microsoft.codecoverage.interprocess.dll" reason="path_is_excluded" />
+    <skipped_module name="microsoft.visualstudio.cmake.linux.testadapter.dll" path="microsoft.visualstudio.cmake.linux.testadapter.dll" reason="path_is_excluded" />
+  </skipped_modules>
+</results>

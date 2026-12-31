@@ -6,15 +6,9 @@ ScoreBoard::ScoreBoard(const int winning_score) : winning_score_(winning_score) 
 
 void ScoreBoard::add_point(const std::string& name)
 {
-	try
+	if (const int& score = ++board_.at(name); score > winning_score_)
 	{
-		if (const int& score = ++board_.at(name); score > winning_score_)
-		{
-			throw std::logic_error("Player has already reached the winning score.");
-		}
-	} catch (std::out_of_range& e)
-	{
-		std::cerr << "Player not found\n" << e.what();
+		throw std::logic_error("Player has already reached the winning score.");
 	}
 }
 
